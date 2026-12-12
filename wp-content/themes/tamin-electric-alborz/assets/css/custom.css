@@ -1,0 +1,30 @@
+:root {
+	--tea-brand: #7D1138;
+	--tea-brand-dark: #640D2C;
+	--tea-slate: #1E293B;
+}
+
+html, body {
+	font-family: 'Vazirmatn', Tahoma, sans-serif;
+	scroll-behavior: smooth;
+}
+
+.tea-container {
+	max-width: 1280px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+@media print {
+	.no-print, header, footer {
+		display: none !important;
+	}
+	body {
+		background: #fff !important;
+	}
+	table {
+		font-size: 11px !important;
+	}
+}

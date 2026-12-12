@@ -1,0 +1,35 @@
+name: Deploy Theme & Plugin to Shared Hosting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Upload to Shared Hosting via FTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Custom Theme (tamin-electric-alborz)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./wp-content/themes/tamin-electric-alborz/
+          server-dir: ${{ secrets.FTP_WP_CONTENT_DIR }}themes/tamin-electric-alborz/
+
+      - name: Deploy Core Plugin (tea-core)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./wp-content/plugins/tea-core/
+          server-dir: ${{ secrets.FTP_WP_CONTENT_DIR }}plugins/tea-core/
