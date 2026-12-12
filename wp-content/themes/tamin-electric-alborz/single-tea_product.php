@@ -16,6 +16,9 @@ while ( have_posts() ) : the_post();
 			<div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden aspect-square flex items-center justify-center">
 				<?php if ( has_post_thumbnail() ) : ?>
 					<?php the_post_thumbnail( 'large', [ 'class' => 'w-full h-full object-cover' ] ); ?>
+				<?php elseif ( $default_img = get_post_meta( get_the_ID(), '_tea_default_image', true ) ) : ?>
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/' . $default_img ); ?>"
+						 alt="<?php the_title_attribute(); ?>" class="w-full h-full object-cover">
 				<?php else : ?>
 					<span class="text-slate-400 text-sm">تصویر محصول</span>
 				<?php endif; ?>

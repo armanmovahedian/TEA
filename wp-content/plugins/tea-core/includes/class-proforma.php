@@ -76,12 +76,13 @@ class TEA_Proforma {
 			exit;
 		}
 
-		$full_name = sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) );
-		$company   = sanitize_text_field( wp_unslash( $_POST['company'] ?? '' ) );
-		$phone     = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
-		$email     = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
-		$city      = sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) );
-		$notes     = sanitize_textarea_field( wp_unslash( $_POST['notes'] ?? '' ) );
+		$full_name    = sanitize_text_field( wp_unslash( $_POST['full_name'] ?? '' ) );
+		$company      = sanitize_text_field( wp_unslash( $_POST['company'] ?? '' ) );
+		$phone        = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
+		$email        = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+		$city         = sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) );
+		$invoice_type = sanitize_text_field( wp_unslash( $_POST['invoice_type'] ?? 'فاکتور رسمی' ) );
+		$notes        = sanitize_textarea_field( wp_unslash( $_POST['notes'] ?? '' ) );
 
 		if ( empty( $full_name ) || empty( $phone ) ) {
 			wp_safe_redirect( add_query_arg( 'proforma_status', 'missing', $redirect_url ) );
@@ -133,6 +134,7 @@ class TEA_Proforma {
 		if ( $city ) {
 			$html .= '<p><strong>شهر مقصد:</strong> ' . esc_html( $city ) . '</p>';
 		}
+		$html .= '<p><strong>نوع فاکتور درخواستی:</strong> <span style="color:#7D1138; font-weight:bold;">' . esc_html( $invoice_type ) . '</span></p>';
 
 		if ( ! empty( $items ) ) {
 			$html .= '<h3>اقلام درخواستی:</h3>';

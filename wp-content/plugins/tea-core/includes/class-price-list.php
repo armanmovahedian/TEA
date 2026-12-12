@@ -1,6 +1,6 @@
 <?php
 /**
- * Daily Price List Engine with Global / Per-Category Percentage Adjustment & CSV Import.
+ * Daily Price List Engine with Official & Unofficial Invoice Percentages & CSV Import.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,26 +37,30 @@ class TEA_Price_List {
 		}
 		if ( ! get_option( self::OPT_SETTINGS ) || $force ) {
 			update_option( self::OPT_SETTINGS, [
-				'mode'              => 'global',
-				'global_percent'    => 0,
-				'category_percents' => [],
-				'unit'              => 'ریال',
-				'base_list_date'    => '1405/07/15',
-				'updated_at'        => current_time( 'Y/m/d H:i' ),
-				'note'              => 'قیمت‌ها بر اساس لیست کارخانه افشارنژاد و با احتساب درصد روز محاسبه شده است.',
+				'mode'                         => 'global',
+				'official_global_percent'      => 0,
+				'unofficial_global_percent'    => 0,
+				'official_category_percents'   => [],
+				'unofficial_category_percents' => [],
+				'unit'                         => 'ریال',
+				'base_list_date'               => '1405/07/15',
+				'updated_at'                   => current_time( 'Y/m/d H:i' ),
+				'note'                         => 'قیمت‌ها بر اساس لیست کارخانه افشارنژاد و با احتساب درصد روز فاکتور رسمی و غیررسمی محاسبه شده است.',
 			], false );
 		}
 	}
 
 	public static function get_settings() {
 		$defaults = [
-			'mode'              => 'global',
-			'global_percent'    => 0,
-			'category_percents' => [],
-			'unit'              => 'ریال',
-			'base_list_date'    => '1405/07/15',
-			'updated_at'        => current_time( 'Y/m/d H:i' ),
-			'note'              => '',
+			'mode'                         => 'global',
+			'official_global_percent'      => 0,
+			'unofficial_global_percent'    => 0,
+			'official_category_percents'   => [],
+			'unofficial_category_percents' => [],
+			'unit'                         => 'ریال',
+			'base_list_date'               => '1405/07/15',
+			'updated_at'                   => current_time( 'Y/m/d H:i' ),
+			'note'                         => '',
 		];
 		$saved = get_option( self::OPT_SETTINGS, [] );
 		return wp_parse_args( is_array( $saved ) ? $saved : [], $defaults );
@@ -83,14 +87,38 @@ class TEA_Price_List {
 	}
 
 	/**
-	 * Calculate today's prices for every item.
+	 * Group sizes by category for cascading dropdowns (e.g. Proforma form).
+	 */
+	public static function get_sizes_by_category() {
+		$items   = self::get_base_items();
+		$grouped = [];
+		foreach ( $items as $item ) {
+			$cat  = $item['category'] ?? '';
+			$size = $item['size'] ?? '';
+			if ( '' !== $cat && '' !== $size ) {
+				if ( ! isset( $grouped[ $cat ] ) ) {
+					$grouped[ $cat ] = [];
+				}
+				if ( ! in_array( $size, $grouped[ $cat ], true ) ) {
+					$grouped[ $cat ][] = $size;
+				}
+			}
+		}
+		return $grouped;
+	}
+
+	/**
+	 * Calculate today's official & unofficial prices for every item.
 	 */
 	public static function get_calculated_rows() {
 		$items    = self::get_base_items();
 		$settings = self::get_settings();
 		$mode     = $settings['mode'];
-		$global   = (float) $settings['global_percent'];
-		$cat_pcts = (array) $settings['category_percents'];
+
+		$off_global   = (float) $settings['official_global_percent'];
+		$unoff_global = (float) $settings['unofficial_global_percent'];
+		$off_cats     = (array) $settings['official_category_percents'];
+		$unoff_cats   = (array) $settings['unofficial_category_percents'];
 
 		$rows = [];
 		foreach ( $items as $item ) {
@@ -98,18 +126,22 @@ class TEA_Price_List {
 			$size       = $item['size'] ?? '';
 			$base_price = (float) ( $item['base_price'] ?? 0 );
 
-			$percent = ( 'per_category' === $mode && isset( $cat_pcts[ $cat ] ) )
-				? (float) $cat_pcts[ $cat ]
-				: $global;
+			$off_pct = ( 'per_category' === $mode && isset( $off_cats[ $cat ] ) )
+				? (float) $off_cats[ $cat ]
+				: $off_global;
 
-			$today_price = round( $base_price * ( 1 + ( $percent / 100 ) ) );
+			$unoff_pct = ( 'per_category' === $mode && isset( $unoff_cats[ $cat ] ) )
+				? (float) $unoff_cats[ $cat ]
+				: $unoff_global;
 
 			$rows[] = [
-				'category'    => $cat,
-				'size'        => $size,
-				'base_price'  => $base_price,
-				'percent'     => $percent,
-				'today_price' => $today_price,
+				'category'           => $cat,
+				'size'               => $size,
+				'base_price'         => $base_price,
+				'official_percent'   => $off_pct,
+				'unofficial_percent' => $unoff_pct,
+				'official_price'     => round( $base_price * ( 1 + ( $off_pct / 100 ) ) ),
+				'unofficial_price'   => round( $base_price * ( 1 + ( $unoff_pct / 100 ) ) ),
 			];
 		}
 		return $rows;
@@ -133,21 +165,31 @@ class TEA_Price_List {
 		}
 		check_admin_referer( 'tea_save_daily_percent_nonce' );
 
-		$settings                      = self::get_settings();
-		$settings['mode']              = ( isset( $_POST['mode'] ) && 'per_category' === $_POST['mode'] ) ? 'per_category' : 'global';
-		$settings['global_percent']    = isset( $_POST['global_percent'] ) ? (float) str_replace( ',', '.', wp_unslash( $_POST['global_percent'] ) ) : 0;
-		$settings['unit']              = ( isset( $_POST['unit'] ) && 'تومان' === $_POST['unit'] ) ? 'تومان' : 'ریال';
-		$settings['base_list_date']    = isset( $_POST['base_list_date'] ) ? sanitize_text_field( wp_unslash( $_POST['base_list_date'] ) ) : $settings['base_list_date'];
-		$settings['note']              = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
-		$settings['updated_at']        = current_time( 'Y/m/d H:i' );
+		$settings                              = self::get_settings();
+		$settings['mode']                      = ( isset( $_POST['mode'] ) && 'per_category' === $_POST['mode'] ) ? 'per_category' : 'global';
+		$settings['official_global_percent']   = isset( $_POST['official_global_percent'] ) ? (float) str_replace( ',', '.', wp_unslash( $_POST['official_global_percent'] ) ) : 0;
+		$settings['unofficial_global_percent'] = isset( $_POST['unofficial_global_percent'] ) ? (float) str_replace( ',', '.', wp_unslash( $_POST['unofficial_global_percent'] ) ) : 0;
+		$settings['unit']                      = ( isset( $_POST['unit'] ) && 'تومان' === $_POST['unit'] ) ? 'تومان' : 'ریال';
+		$settings['base_list_date']            = isset( $_POST['base_list_date'] ) ? sanitize_text_field( wp_unslash( $_POST['base_list_date'] ) ) : $settings['base_list_date'];
+		$settings['note']                      = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
+		$settings['updated_at']                = current_time( 'Y/m/d H:i' );
 
-		$cat_percents = [];
-		if ( isset( $_POST['cat_percent'] ) && is_array( $_POST['cat_percent'] ) ) {
-			foreach ( $_POST['cat_percent'] as $cat_name => $pct ) {
-				$cat_percents[ sanitize_text_field( wp_unslash( $cat_name ) ) ] = (float) str_replace( ',', '.', wp_unslash( $pct ) );
+		$off_cat_percents   = [];
+		$unoff_cat_percents = [];
+
+		if ( isset( $_POST['off_cat_percent'] ) && is_array( $_POST['off_cat_percent'] ) ) {
+			foreach ( $_POST['off_cat_percent'] as $cat_name => $pct ) {
+				$off_cat_percents[ sanitize_text_field( wp_unslash( $cat_name ) ) ] = (float) str_replace( ',', '.', wp_unslash( $pct ) );
 			}
 		}
-		$settings['category_percents'] = $cat_percents;
+		if ( isset( $_POST['unoff_cat_percent'] ) && is_array( $_POST['unoff_cat_percent'] ) ) {
+			foreach ( $_POST['unoff_cat_percent'] as $cat_name => $pct ) {
+				$unoff_cat_percents[ sanitize_text_field( wp_unslash( $cat_name ) ) ] = (float) str_replace( ',', '.', wp_unslash( $pct ) );
+			}
+		}
+
+		$settings['official_category_percents']   = $off_cat_percents;
+		$settings['unofficial_category_percents'] = $unoff_cat_percents;
 
 		update_option( self::OPT_SETTINGS, $settings, false );
 
@@ -179,12 +221,10 @@ class TEA_Price_List {
 			if ( count( $data ) < 3 ) {
 				continue;
 			}
-			// Remove UTF-8 BOM from first cell
 			$cat   = trim( preg_replace( '/^\xEF\xBB\xBF/', '', $data[0] ) );
 			$size  = trim( $data[1] );
 			$price = preg_replace( '/[^0-9]/', '', $data[2] );
 
-			// Skip header row if non-numeric price
 			if ( 1 === $row_num && ! is_numeric( $price ) ) {
 				continue;
 			}
@@ -229,7 +269,7 @@ class TEA_Price_List {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename=afsharnejad-base-prices.csv' );
 		$out = fopen( 'php://output', 'w' );
-		fprintf( $out, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) ); // UTF-8 BOM for Excel
+		fprintf( $out, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 		fputcsv( $out, [ 'دسته', 'سایز / مقطع', 'قیمت پایه' ] );
 		foreach ( $items as $item ) {
 			fputcsv( $out, [ $item['category'], $item['size'], $item['base_price'] ] );
@@ -244,10 +284,10 @@ class TEA_Price_List {
 		$rows       = self::get_calculated_rows();
 		?>
 		<div class="wrap" dir="rtl">
-			<h1 style="font-weight:700; margin-bottom:16px;">تنظیم درصد روز و مدیریت لیست قیمت افشارنژاد</h1>
+			<h1 style="font-weight:700; margin-bottom:16px;">تنظیم درصد روز (فاکتور رسمی و غیررسمی) — لیست قیمت افشارنژاد</h1>
 
 			<?php if ( isset( $_GET['updated'] ) ) : ?>
-				<div class="notice notice-success is-dismissible"><p>درصد امروز با موفقیت اعمال شد و قیمت‌های سایت بروزرسانی شدند.</p></div>
+				<div class="notice notice-success is-dismissible"><p>درصدهای رسمی و غیررسمی امروز با موفقیت اعمال شدند و لیست سایت بروزرسانی شد.</p></div>
 			<?php elseif ( isset( $_GET['imported'] ) ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php echo intval( $_GET['imported'] ); ?> ردیف از فایل CSV با موفقیت بارگذاری شد.</p></div>
 			<?php elseif ( isset( $_GET['reset'] ) ) : ?>
@@ -255,9 +295,8 @@ class TEA_Price_List {
 			<?php endif; ?>
 
 			<div style="display:grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items:start; margin-top:16px;">
-				<!-- بخش تنظیم درصد روزانه -->
 				<div style="background:#fff; border:1px solid #dcdcde; border-radius:8px; padding:20px;">
-					<h2 style="margin-top:0; color:#7D1138;">۱. تنظیم درصد امروز (تغییر سریع صبحگاهی)</h2>
+					<h2 style="margin-top:0; color:#7D1138;">۱. تنظیم درصد امروز (فاکتور رسمی / فاکتور غیررسمی)</h2>
 					<p class="description">برای کاهش قیمت عدد منفی (مثلاً <code>-12</code>) و برای افزایش قیمت عدد مثبت (مثلاً <code>+5.5</code>) وارد کنید.</p>
 
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -279,9 +318,18 @@ class TEA_Price_List {
 								</td>
 							</tr>
 							<tr>
-								<th><label for="global_percent">درصد کلی امروز (%)</label></th>
+								<th>درصد کلی امروز (%)</th>
 								<td>
-									<input type="number" step="0.1" id="global_percent" name="global_percent" value="<?php echo esc_attr( $settings['global_percent'] ); ?>" style="width:140px; font-size:16px; font-weight:bold;"> %
+									<div style="display:flex; gap:20px; flex-wrap:wrap;">
+										<label style="background:#fdf2f5; padding:10px 14px; border-radius:6px; border:1px solid #f9d0dc;">
+											<strong>فاکتور رسمی (%):</strong>
+											<input type="number" step="0.1" name="official_global_percent" value="<?php echo esc_attr( $settings['official_global_percent'] ); ?>" style="width:100px; font-size:15px; font-weight:bold; margin-right:6px;">
+										</label>
+										<label style="background:#f8fafc; padding:10px 14px; border-radius:6px; border:1px solid #cbd5e1;">
+											<strong>فاکتور غیررسمی (%):</strong>
+											<input type="number" step="0.1" name="unofficial_global_percent" value="<?php echo esc_attr( $settings['unofficial_global_percent'] ); ?>" style="width:100px; font-size:15px; font-weight:bold; margin-right:6px;">
+										</label>
+									</div>
 								</td>
 							</tr>
 							<tr>
@@ -289,11 +337,15 @@ class TEA_Price_List {
 								<td>
 									<div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px;">
 										<?php foreach ( $categories as $cat ) :
-											$val = $settings['category_percents'][ $cat ] ?? $settings['global_percent'];
+											$off_val   = $settings['official_category_percents'][ $cat ] ?? $settings['official_global_percent'];
+											$unoff_val = $settings['unofficial_category_percents'][ $cat ] ?? $settings['unofficial_global_percent'];
 											?>
-											<div style="background:#f9fafb; padding:8px 10px; border-radius:6px; border:1px solid #e5e7eb;">
-												<label style="display:block; font-weight:600; margin-bottom:4px;"><?php echo esc_html( $cat ); ?></label>
-												<input type="number" step="0.1" name="cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $val ); ?>" style="width:100px;"> %
+											<div style="background:#f9fafb; padding:10px; border-radius:6px; border:1px solid #e5e7eb;">
+												<div style="font-weight:700; margin-bottom:6px;"><?php echo esc_html( $cat ); ?></div>
+												<div style="display:flex; gap:10px; align-items:center; font-size:12px;">
+													<label>رسمی: <input type="number" step="0.1" name="off_cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $off_val ); ?>" style="width:72px;"> %</label>
+													<label>غیررسمی: <input type="number" step="0.1" name="unoff_cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $unoff_val ); ?>" style="width:72px;"> %</label>
+												</div>
 											</div>
 										<?php endforeach; ?>
 									</div>
@@ -320,13 +372,12 @@ class TEA_Price_List {
 
 						<p>
 							<button type="submit" class="button button-primary button-hero" style="background:#7D1138; border-color:#7D1138;">
-								اعمال درصد امروز و بروزرسانی سایت
+								اعمال درصدهای امروز و بروزرسانی سایت
 							</button>
 						</p>
 					</form>
 				</div>
 
-				<!-- بخش آپلود ماهانه CSV -->
 				<div style="background:#fff; border:1px solid #dcdcde; border-radius:8px; padding:20px;">
 					<h2 style="margin-top:0;">۲. بروزرسانی ماهانه لیست پایه (CSV)</h2>
 					<p class="description">هر ماه که لیست قیمت کارخانه تغییر کرد، فایل اکسل را با فرمت <strong>CSV UTF-8</strong> ذخیره و اینجا آپلود کنید.</p>
@@ -353,7 +404,6 @@ class TEA_Price_List {
 				</div>
 			</div>
 
-			<!-- پیش‌نمایش زنده -->
 			<div style="background:#fff; border:1px solid #dcdcde; border-radius:8px; padding:20px; margin-top:20px;">
 				<h2 style="margin-top:0;">پیش‌نمایش قیمت‌های امروز در سایت (<?php echo count( $rows ); ?> ردیف)</h2>
 				<table class="widefat striped">
@@ -362,8 +412,8 @@ class TEA_Price_List {
 							<th>دسته‌بندی</th>
 							<th>سایز / مقطع</th>
 							<th>قیمت پایه (<?php echo esc_html( $settings['unit'] ); ?>)</th>
-							<th>درصد امروز</th>
-							<th>قیمت نهایی امروز (<?php echo esc_html( $settings['unit'] ); ?>)</th>
+							<th>قیمت فاکتور رسمی (<?php echo esc_html( $settings['unit'] ); ?>)</th>
+							<th>قیمت فاکتور غیررسمی (<?php echo esc_html( $settings['unit'] ); ?>)</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -372,8 +422,14 @@ class TEA_Price_List {
 								<td><?php echo esc_html( $row['category'] ); ?></td>
 								<td dir="ltr" style="text-align:right; font-weight:600;"><?php echo esc_html( $row['size'] ); ?></td>
 								<td><?php echo esc_html( number_format_i18n( $row['base_price'] ) ); ?></td>
-								<td dir="ltr" style="text-align:right;"><?php echo esc_html( $row['percent'] ); ?>%</td>
-								<td style="font-weight:700; color:#7D1138;"><?php echo esc_html( number_format_i18n( $row['today_price'] ) ); ?></td>
+								<td style="font-weight:700; color:#7D1138;">
+									<?php echo esc_html( number_format_i18n( $row['official_price'] ) ); ?>
+									<small style="color:#64748b;" dir="ltr">(<?php echo esc_html( $row['official_percent'] ); ?>%)</small>
+								</td>
+								<td style="font-weight:700; color:#0f172a;">
+									<?php echo esc_html( number_format_i18n( $row['unofficial_price'] ) ); ?>
+									<small style="color:#64748b;" dir="ltr">(<?php echo esc_html( $row['unofficial_percent'] ); ?>%)</small>
+								</td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>

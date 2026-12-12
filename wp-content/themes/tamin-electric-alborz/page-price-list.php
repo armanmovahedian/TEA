@@ -63,7 +63,7 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 		</div>
 	</div>
 
-	<!-- جدول قیمت -->
+	<!-- جدول قیمت دو ستونه (رسمی / غیررسمی) -->
 	<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
 		<div class="overflow-x-auto">
 			<table class="w-full text-sm text-right" id="tea-price-table">
@@ -72,8 +72,9 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 						<th class="py-3.5 px-4">ردیف</th>
 						<th class="py-3.5 px-4">دسته‌بندی محصول</th>
 						<th class="py-3.5 px-4">سایز / مقطع</th>
-						<th class="py-3.5 px-4">قیمت پایه کارخانه (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
-						<th class="py-3.5 px-4">قیمت امروز (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
+						<th class="py-3.5 px-4">قیمت پایه (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
+						<th class="py-3.5 px-4 bg-brand-800">قیمت فاکتور رسمی (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
+						<th class="py-3.5 px-4">قیمت فاکتور غیررسمی (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-slate-100">
@@ -85,7 +86,8 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 							<td class="py-3 px-4 font-semibold text-slate-800"><?php echo esc_html( $row['category'] ); ?></td>
 							<td class="py-3 px-4 font-bold text-slate-900" dir="ltr" style="text-align:right;"><?php echo esc_html( $row['size'] ); ?></td>
 							<td class="py-3 px-4 text-slate-500"><?php echo esc_html( number_format_i18n( $row['base_price'] ) ); ?></td>
-							<td class="py-3 px-4 font-extrabold text-brand-700 text-base"><?php echo esc_html( number_format_i18n( $row['today_price'] ) ); ?></td>
+							<td class="py-3 px-4 font-extrabold text-brand-700 text-base bg-rose-50/30"><?php echo esc_html( number_format_i18n( $row['official_price'] ) ); ?></td>
+							<td class="py-3 px-4 font-extrabold text-slate-900 text-base"><?php echo esc_html( number_format_i18n( $row['unofficial_price'] ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>

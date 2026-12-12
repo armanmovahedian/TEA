@@ -29,7 +29,8 @@ class TEA_Admin_Clean {
 			<p>خوش آمدید! وضعیت فعلی لیست قیمت روز:</p>
 			<ul style="background:#f8fafc; padding:10px 16px; border-radius:6px; border:1px solid #e2e8f0; list-style:none; margin:0 0 12px;">
 				<li><strong>حالت اعمال درصد:</strong> <?php echo 'per_category' === $settings['mode'] ? 'مجزا برای هر دسته' : 'درصد یکسان روی کل لیست'; ?></li>
-				<li><strong>درصد کلی فعلی:</strong> <span dir="ltr"><?php echo esc_html( $settings['global_percent'] ); ?>%</span></li>
+				<li><strong>درصد فاکتور رسمی:</strong> <span dir="ltr"><?php echo esc_html( $settings['official_global_percent'] ); ?>%</span></li>
+				<li><strong>درصد فاکتور غیررسمی:</strong> <span dir="ltr"><?php echo esc_html( $settings['unofficial_global_percent'] ); ?>%</span></li>
 				<li><strong>آخرین بروزرسانی:</strong> <?php echo esc_html( $settings['updated_at'] ); ?></li>
 			</ul>
 			<p style="display:flex; flex-wrap:wrap; gap:8px;">

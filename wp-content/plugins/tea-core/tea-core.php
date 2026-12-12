@@ -25,6 +25,7 @@ require_once TEA_CORE_PATH . 'includes/class-products.php';
 require_once TEA_CORE_PATH . 'includes/class-price-list.php';
 require_once TEA_CORE_PATH . 'includes/class-proforma.php';
 require_once TEA_CORE_PATH . 'includes/class-admin-clean.php';
+require_once TEA_CORE_PATH . 'includes/class-catalog-seeder.php';
 
 /**
  * Initialize plugin modules.
@@ -34,6 +35,7 @@ function tea_core_init() {
 	TEA_Price_List::init();
 	TEA_Proforma::init();
 	TEA_Admin_Clean::init();
+	TEA_Catalog_Seeder::init();
 }
 add_action( 'plugins_loaded', 'tea_core_init' );
 
