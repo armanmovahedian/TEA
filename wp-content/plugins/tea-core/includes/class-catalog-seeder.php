@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v6';
+	const OPT_SEEDED = 'tea_catalog_seeded_v7';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -118,9 +118,93 @@ class TEA_Catalog_Seeder {
 		return $html;
 	}
 
+	/**
+	 * Load extracted Afsharnejad datasheets & technical specs from JSON.
+	 */
+	private static function load_datasheet_map() {
+		$file = TEA_CORE_PATH . 'data/barghsan-afsharnejad-specs.json';
+		if ( ! file_exists( $file ) ) {
+			return [];
+		}
+		$rows = json_decode( file_get_contents( $file ), true );
+		if ( ! is_array( $rows ) ) {
+			return [];
+		}
+
+		$map = [];
+		foreach ( $rows as $row ) {
+			$title = $row['title'] ?? '';
+			$pdf   = $row['datasheet_pdf'] ?? '';
+			$specs = $row['specs'] ?? [];
+			if ( ! $title ) {
+				continue;
+			}
+
+			// Extract normalized size from title or specs (e.g. "3 در 2.5" -> "3x2.5", "نمره 185" -> "185")
+			$norm_size = '';
+			if ( ! empty( $specs['سطح مقطع mm2'] ) ) {
+				$norm_size = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*', 'در' ], 'x', $specs['سطح مقطع mm2'] ) ) );
+			} elseif ( preg_match( '/(\d+(?:\.\d+)?)\s*(?:در|\*|x|×)\s*(\d+(?:\.\d+)?(?:\+\d+)?)/iu', $title, $m ) ) {
+				$norm_size = $m[1] . 'x' . $m[2];
+			} elseif ( preg_match( '/نمره\s*(\d+(?:\.\d+)?)/iu', $title, $m ) ) {
+				$norm_size = $m[1];
+			}
+
+			$type_key = 'other';
+			if ( false !== mb_strpos( $title, 'شیلدار' ) || false !== mb_strpos( $title, 'شیلد' ) ) {
+				$type_key = 'shielded';
+			} elseif ( false !== mb_strpos( $title, 'زمینی' ) ) {
+				$type_key = 'zamini';
+			} elseif ( false !== mb_strpos( $title, 'کولری' ) ) {
+				$type_key = 'cooler';
+			} elseif ( false !== mb_strpos( $title, 'دو روکشه' ) ) {
+				$type_key = 'double';
+			} elseif ( false !== mb_strpos( $title, 'مخابراتی' ) || false !== mb_strpos( $title, 'تلفن' ) ) {
+				$type_key = 'telecom';
+			} elseif ( false !== mb_strpos( $title, 'کابل' ) && false !== mb_strpos( $title, 'افشان' ) ) {
+				$type_key = 'cable_afshan';
+			} elseif ( false !== mb_strpos( $title, 'سیم' ) && false !== mb_strpos( $title, 'افشان' ) ) {
+				$type_key = 'sim_afshan';
+			}
+
+			if ( $norm_size ) {
+				$map[ $type_key . '|' . $norm_size ] = [
+					'pdf'    => $pdf,
+					'weight' => self::extract_metric( $specs, 'وزن هر متر' ),
+					'diam'   => self::extract_metric( $specs, 'قطر' ),
+					'pack'   => $specs['نوع بسته بندی'] ?? '',
+				];
+			}
+		}
+		return $map;
+	}
+
+	private static function extract_metric( $specs, $needle ) {
+		foreach ( $specs as $k => $v ) {
+			if ( false !== mb_strpos( $k, $needle ) && preg_match( '/' . preg_quote( $needle, '/' ) . '[^0-9]*([0-9.,]+\s*(?:کیلوگرم|گرم|میلیمتر|میلی‌متر)?)/u', $k . ' ' . $v, $m ) ) {
+				return trim( $m[1] );
+			}
+		}
+		return '';
+	}
+
+	private static function map_category_type( $cat ) {
+		$map = [
+			'سیم افشان'          => 'sim_afshan',
+			'کابل افشان'         => 'cable_afshan',
+			'کابل زمینی'         => 'zamini',
+			'کابل کولری'         => 'cooler',
+			'کابل افشان شیلدار'  => 'shielded',
+			'کابل افشان دو روکشه' => 'double',
+			'کابل مخابراتی هوایی' => 'telecom',
+		];
+		return $map[ $cat ] ?? 'other';
+	}
+
 	public static function seed_products() {
 		@set_time_limit( 90 );
-		$products = [];
+		$products      = [];
+		$datasheet_map = self::load_datasheet_map();
 
 		$json_file = TEA_CORE_PATH . 'data/afsharnejad-base-prices.json';
 		if ( file_exists( $json_file ) ) {
@@ -132,22 +216,41 @@ class TEA_Catalog_Seeder {
 					if ( '' === $cat || '' === $size ) {
 						continue;
 					}
-					$tpl   = self::get_category_specs_template( $cat );
-					$title = sprintf( '%s %s خراسان افشارنژاد', $cat, $size );
+					$tpl      = self::get_category_specs_template( $cat );
+					$title    = sprintf( '%s %s خراسان افشارنژاد', $cat, $size );
+					$norm_sz  = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*' ], 'x', $size ) ) );
+					$ds_match = $datasheet_map[ self::map_category_type( $cat ) . '|' . $norm_sz ] ?? null;
+
+					$extra_lines = [
+						'سایز / سطح مقطع : ' . $size . ' میلی‌متر مربع',
+						'برند سازنده : شرکت صنعتی الکتریک خراسان (افشارنژاد)',
+						'حداکثر دمای مجاز هادی : 70 درجه سانتی‌گراد',
+						'تست ولتاژ جرقه‌ای : مطابق استاندارد ISIRI',
+					];
+					if ( ! empty( $ds_match['weight'] ) ) {
+						$extra_lines[] = 'وزن تقریبی هر متر : ' . $ds_match['weight'];
+					}
+					if ( ! empty( $ds_match['diam'] ) ) {
+						$extra_lines[] = 'قطر خارجی تقریبی : ' . $ds_match['diam'];
+					}
+					if ( ! empty( $ds_match['pack'] ) ) {
+						$extra_lines[] = 'نوع بسته‌بندی : ' . $ds_match['pack'];
+					}
 
 					$products[] = [
-						'title'       => $title,
-						'category'    => $cat,
-						'price_cat'   => $cat,
-						'price_size'  => $size,
-						'excerpt'     => sprintf( '%s با سطح مقطع %s میلی‌متر مربع؛ %s', $title, $size, $tpl['desc'] ),
-						'content'     => self::build_rich_content( $title, $tpl, $size ),
-						'standard'    => $tpl['standard'],
-						'voltage'     => $tpl['voltage'],
-						'conductor'   => $tpl['conductor'],
-						'insulation'  => $tpl['insulation'],
-						'extra_specs' => sprintf( "سایز / سطح مقطع : %s میلی‌متر مربع\nبرند سازنده : شرکت صنعتی الکتریک خراسان (افشارنژاد)\nحداکثر دمای مجاز هادی : 70 درجه سانتی‌گراد\nتست ولتاژ جرقه‌ای : مطابق استاندارد ISIRI", $size ),
-						'image'       => $tpl['image'],
+						'title'         => $title,
+						'category'      => $cat,
+						'price_cat'     => $cat,
+						'price_size'    => $size,
+						'datasheet_url' => $ds_match['pdf'] ?? '',
+						'excerpt'       => sprintf( '%s با سطح مقطع %s میلی‌متر مربع؛ %s', $title, $size, $tpl['desc'] ),
+						'content'       => self::build_rich_content( $title, $tpl, $size ),
+						'standard'      => $tpl['standard'],
+						'voltage'       => $tpl['voltage'],
+						'conductor'     => $tpl['conductor'],
+						'insulation'    => $tpl['insulation'],
+						'extra_specs'   => implode( "\n", $extra_lines ),
+						'image'         => $tpl['image'],
 					];
 				}
 			}
@@ -289,6 +392,10 @@ class TEA_Catalog_Seeder {
 					'post_excerpt' => $item['excerpt'],
 				] );
 				update_post_meta( $existing->ID, '_tea_default_image', $item['image'] );
+				update_post_meta( $existing->ID, '_tea_extra_specs', $item['extra_specs'] );
+				if ( ! empty( $item['datasheet_url'] ) ) {
+					update_post_meta( $existing->ID, '_tea_datasheet_url', $item['datasheet_url'] );
+				}
 				if ( ! empty( $item['price_cat'] ) ) {
 					update_post_meta( $existing->ID, '_tea_price_cat', $item['price_cat'] );
 					update_post_meta( $existing->ID, '_tea_price_size', $item['price_size'] );
@@ -312,6 +419,9 @@ class TEA_Catalog_Seeder {
 				update_post_meta( $post_id, '_tea_insulation', $item['insulation'] );
 				update_post_meta( $post_id, '_tea_extra_specs', $item['extra_specs'] );
 				update_post_meta( $post_id, '_tea_default_image', $item['image'] );
+				if ( ! empty( $item['datasheet_url'] ) ) {
+					update_post_meta( $post_id, '_tea_datasheet_url', $item['datasheet_url'] );
+				}
 				if ( ! empty( $item['price_cat'] ) ) {
 					update_post_meta( $post_id, '_tea_price_cat', $item['price_cat'] );
 					update_post_meta( $post_id, '_tea_price_size', $item['price_size'] );

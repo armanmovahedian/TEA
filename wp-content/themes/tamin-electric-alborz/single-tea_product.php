@@ -93,6 +93,18 @@ while ( have_posts() ) : the_post();
 											<td class="py-2 px-3 text-slate-900 font-bold text-right" dir="ltr"><?php echo esc_html( $val ); ?></td>
 										</tr>
 									<?php endforeach; ?>
+									<?php
+									$skip_keys = [ 'استاندارد / کد فنی', 'ولتاژ نامی', 'جنس هادی', 'عایق و روکش' ];
+									foreach ( $specs as $label => $val ) :
+										if ( in_array( $label, $skip_keys, true ) ) {
+											continue;
+										}
+										?>
+										<tr class="odd:bg-slate-50/70">
+											<th class="py-2 px-3 font-semibold text-slate-700 w-2/5 border-r border-slate-200 text-right" dir="rtl"><?php echo esc_html( $label ); ?></th>
+											<td class="py-2 px-3 text-slate-900 font-medium text-right" dir="rtl"><?php echo esc_html( $val ); ?></td>
+										</tr>
+									<?php endforeach; ?>
 								</tbody>
 							</table>
 						</div>
