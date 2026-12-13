@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v10';
+	const OPT_SEEDED = 'tea_catalog_seeded_v11';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -154,11 +154,19 @@ class TEA_Catalog_Seeder {
 		return $html;
 	}
 
+	private static function local_pdf_url( $filename ) {
+		$filename = basename( (string) $filename );
+		if ( '' !== $filename && file_exists( TEA_CORE_PATH . 'assets/datasheets/' . $filename ) ) {
+			return TEA_CORE_URL . 'assets/datasheets/' . $filename;
+		}
+		return '';
+	}
+
 	/**
-	 * Load extracted Afsharnejad datasheets & technical specs from JSON.
+	 * Load extracted Afsharnejad datasheets & technical specs from local JSON.
 	 */
 	private static function load_datasheet_map() {
-		$file = TEA_CORE_PATH . 'data/barghsan-afsharnejad-specs.json';
+		$file = TEA_CORE_PATH . 'data/afsharnejad-specs.json';
 		if ( ! file_exists( $file ) ) {
 			return [];
 		}
@@ -170,7 +178,7 @@ class TEA_Catalog_Seeder {
 		$map = [];
 		foreach ( $rows as $row ) {
 			$title = $row['title'] ?? '';
-			$pdf   = $row['datasheet_pdf'] ?? '';
+			$fname = $row['datasheet_file'] ?? '';
 			$specs = $row['specs'] ?? [];
 			if ( ! $title ) {
 				continue;
@@ -205,7 +213,7 @@ class TEA_Catalog_Seeder {
 
 			if ( $norm_size ) {
 				$map[ $type_key . '|' . $norm_size ] = [
-					'pdf'    => $pdf,
+					'pdf'    => self::local_pdf_url( $fname ),
 					'weight' => self::extract_metric( $specs, 'وزن هر متر' ),
 					'diam'   => self::extract_metric( $specs, 'قطر' ),
 					'pack'   => $specs['نوع بسته بندی'] ?? '',
@@ -310,7 +318,7 @@ class TEA_Catalog_Seeder {
 			[
 				'title'         => 'سیم مفتولی (خشک) خراسان افشارنژاد (NYA)',
 				'category'      => 'سیم مفتولی',
-				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/wire/solid-copper-wire-2-5-afsharnejad-khorasan-NYA-datasheet.pdf',
+				'datasheet_url' => self::local_pdf_url( 'solid-copper-wire-2-5-afsharnejad-khorasan-NYA-datasheet.pdf' ),
 				'excerpt'     => 'سیم تک‌رشته مفتولی کلاس ۱ مناسب تابلوهای توزیع، سیم‌کشی ثابت داخل لوله و مدارهای روشنایی.',
 				'standard'    => 'ISIRI 607-01 / IEC 60227-3 (H07V-U)',
 				'voltage'     => '450/750 ولت',
@@ -324,7 +332,7 @@ class TEA_Catalog_Seeder {
 			[
 				'title'         => 'سیم نیمه‌افشان خراسان افشارنژاد (H07V-R)',
 				'category'      => 'سیم نیمه‌افشان',
-				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/wire/solid-copper-wire-50-afsharnejad-khorasan-NYA-datasheet.pdf',
+				'datasheet_url' => self::local_pdf_url( 'solid-copper-wire-50-afsharnejad-khorasan-NYA-datasheet.pdf' ),
 				'excerpt'     => 'سیم با هادی تابیده‌شده کلاس ۲ مناسب انشعابات تابلوهای قدرت و مسیرهای ثابت با آمپراژ بالا.',
 				'standard'    => 'ISIRI 607-02 / H07V-R',
 				'voltage'     => '450/750 ولت',
@@ -351,7 +359,7 @@ class TEA_Catalog_Seeder {
 			[
 				'title'         => 'کابل قدرت زره‌دار (آرموردار) خراسان افشارنژاد (NYRY / NYBY)',
 				'category'      => 'کابل زمینی',
-				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/armoured-cable/armoured-cable-3-6-afsharnezhad-datasheet.pdf',
+				'datasheet_url' => '',
 				'excerpt'     => 'کابل قدرت مسلح به زره فولادی گالوانیزه جهت محافظت در برابر ضربه، فشار خاک و جوندگان.',
 				'standard'    => 'ISIRI 3569-1 / IEC 60502-1',
 				'voltage'     => '0.6/1 کیلوولت',
@@ -378,7 +386,7 @@ class TEA_Catalog_Seeder {
 			[
 				'title'         => 'کابل هالوژن‌فری و ضد حریق خراسان افشارنژاد (LSOH / Fire Resistant)',
 				'category'      => 'کابل تخصصی و ضد حریق',
-				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-2-5-khorasan-datasheet.pdf',
+				'datasheet_url' => self::local_pdf_url( 'fire-resistant-cable-3-2-5-khorasan-datasheet.pdf' ),
 				'excerpt'     => 'کابل کم‌دود و بدون گازهای سمی هالوژن همراه با نوار میکا برای مدارهای اضطراری و اعلام حریق.',
 				'standard'    => 'IEC 60331 / IEC 60332 / IEC 61034',
 				'voltage'     => '450/750 ولت تا 0.6/1 کیلوولت',
@@ -422,19 +430,19 @@ class TEA_Catalog_Seeder {
 		}
 		unset( $sp );
 
-		// ۳. افزودن تمامی محصولات تکمیلی افشارنژاد از فایل برقسان (تمامی سایزهای سیم مفتولی، نیمه‌افشان، آرموردار، آلومینیومی و ضدحریق)
-		$bgs_file = TEA_CORE_PATH . 'data/barghsan-afsharnejad-specs.json';
+		// ۳. افزودن تمامی محصولات تکمیلی افشارنژاد (تمامی سایزهای سیم مفتولی، نیمه‌افشان، آرموردار، آلومینیومی و ضدحریق)
+		$extra_file = TEA_CORE_PATH . 'data/afsharnejad-specs.json';
 		$bgs_extra = [];
 		$seen_titles = [];
 		foreach ( $products as $p ) {
 			$seen_titles[ $p['title'] ] = true;
 		}
-		if ( file_exists( $bgs_file ) ) {
-			$bgs_rows = json_decode( file_get_contents( $bgs_file ), true );
+		if ( file_exists( $extra_file ) ) {
+			$bgs_rows = json_decode( file_get_contents( $extra_file ), true );
 			if ( is_array( $bgs_rows ) ) {
 				foreach ( $bgs_rows as $row ) {
 					$b_title = trim( $row['title'] ?? '' );
-					$b_pdf   = trim( $row['datasheet_pdf'] ?? '' );
+					$b_pdf   = self::local_pdf_url( $row['datasheet_file'] ?? '' );
 					$b_specs = $row['specs'] ?? [];
 					if ( ! $b_title || isset( $seen_titles[ $b_title ] ) ) {
 						continue;
@@ -512,6 +520,8 @@ class TEA_Catalog_Seeder {
 				update_post_meta( $existing->ID, '_tea_extra_specs', $item['extra_specs'] );
 				if ( ! empty( $item['datasheet_url'] ) ) {
 					update_post_meta( $existing->ID, '_tea_datasheet_url', $item['datasheet_url'] );
+				} else {
+					delete_post_meta( $existing->ID, '_tea_datasheet_url' );
 				}
 				if ( ! empty( $item['price_cat'] ) ) {
 					update_post_meta( $existing->ID, '_tea_price_cat', $item['price_cat'] );

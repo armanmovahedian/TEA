@@ -1,6 +1,6 @@
 <?php
 /**
- * Front Page Template — Tamin Electric Alborz (Inspired by Khorasan Electric & Barghsan)
+ * Front Page Template — Tamin Electric Alborz
  */
 get_header();
 
