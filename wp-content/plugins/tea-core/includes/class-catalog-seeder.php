@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v11';
+	const OPT_SEEDED = 'tea_catalog_seeded_v12';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );

@@ -43,6 +43,10 @@ $terms = get_terms( [
 			<?php while ( have_posts() ) : the_post();
 				$standard  = get_post_meta( get_the_ID(), '_tea_standard', true );
 				$datasheet = class_exists( 'TEA_Products' ) ? TEA_Products::find_datasheet_url( get_the_ID() ) : get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
+				if ( $datasheet && false !== strpos( $datasheet, 'http' ) && false === strpos( $datasheet, 'taminelectricalborz.com' ) ) {
+					$ds_file   = basename( (string) parse_url( $datasheet, PHP_URL_PATH ) );
+					$datasheet = $ds_file ? content_url( '/plugins/tea-core/assets/datasheets/' . $ds_file ) : '';
+				}
 				$prices    = class_exists( 'TEA_Price_List' ) ? TEA_Price_List::get_product_prices( get_the_ID() ) : null;
 				?>
 				<article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">

@@ -280,7 +280,7 @@ class TEA_Products {
 		$saved = get_post_meta( $post_id, '_tea_datasheet_url', true );
 		if ( ! empty( $saved ) ) {
 			// اگر لینک قدیمی دامنه خارجی بود، خودکار به فایل لوکال سایت خودمان تبدیل کن
-			if ( false !== strpos( $saved, 'http' ) && false === strpos( $saved, home_url() ) ) {
+			if ( false !== strpos( $saved, 'http' ) && false === strpos( $saved, 'taminelectricalborz.com' ) ) {
 				return self::local_datasheet_url( $saved );
 			}
 			return $saved;

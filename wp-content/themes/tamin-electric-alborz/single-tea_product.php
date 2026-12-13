@@ -6,6 +6,11 @@ get_header();
 
 while ( have_posts() ) : the_post();
 	$datasheet = class_exists( 'TEA_Products' ) ? TEA_Products::find_datasheet_url( get_the_ID() ) : get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
+	// اطمینان از اینکه لینک دیتاشیت همیشه از دامنه خودمان خوانده شود
+	if ( $datasheet && false !== strpos( $datasheet, 'http' ) && false === strpos( $datasheet, 'taminelectricalborz.com' ) ) {
+		$ds_file   = basename( (string) parse_url( $datasheet, PHP_URL_PATH ) );
+		$datasheet = $ds_file ? content_url( '/plugins/tea-core/assets/datasheets/' . $ds_file ) : '';
+	}
 	$specs     = class_exists( 'TEA_Products' ) ? TEA_Products::get_parsed_specs( get_the_ID() ) : [];
 	$eng_data  = class_exists( 'TEA_Products' ) ? TEA_Products::get_engineering_datasheet( get_the_ID() ) : [];
 	$all_specs = array_merge( $specs, $eng_data );
@@ -23,7 +28,7 @@ while ( have_posts() ) : the_post();
 			</div>
 		</div>
 		<div class="text-xs text-left text-slate-600" dir="ltr">
-			<div>021-33113024 | 09126095968</div>
+			<div>021-33113024 | 09107033357</div>
 			<div>taminelectricalborz.com</div>
 		</div>
 	</div>
