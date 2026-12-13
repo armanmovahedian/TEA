@@ -70,7 +70,8 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 				<thead class="bg-slate-900 text-white text-xs">
 					<tr>
 						<th class="py-3.5 px-4">ردیف</th>
-						<th class="py-3.5 px-4">دسته‌بندی محصول</th>
+						<th class="py-3.5 px-4">نام محصول</th>
+						<th class="py-3.5 px-4">دسته‌بندی</th>
 						<th class="py-3.5 px-4">سایز / مقطع</th>
 						<th class="py-3.5 px-4">قیمت پایه (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
 						<th class="py-3.5 px-4 bg-brand-800">قیمت فاکتور رسمی (<?php echo esc_html( $settings['unit'] ?? 'ریال' ); ?>)</th>
@@ -81,9 +82,18 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 					<?php foreach ( $rows as $idx => $row ) : ?>
 						<tr class="tea-price-row hover:bg-rose-50/40 transition"
 							data-cat="<?php echo esc_attr( $row['category'] ); ?>"
-							data-search="<?php echo esc_attr( strtolower( $row['category'] . ' ' . $row['size'] ) ); ?>">
+							data-search="<?php echo esc_attr( strtolower( $row['product_title'] . ' ' . $row['category'] . ' ' . $row['size'] ) ); ?>">
 							<td class="py-3 px-4 text-slate-400 text-xs"><?php echo intval( $idx + 1 ); ?></td>
-							<td class="py-3 px-4 font-semibold text-slate-800"><?php echo esc_html( $row['category'] ); ?></td>
+							<td class="py-3 px-4 font-bold text-slate-900">
+								<?php if ( ! empty( $row['product_url'] ) ) : ?>
+									<a href="<?php echo esc_url( $row['product_url'] ); ?>" class="text-slate-900 hover:text-brand-700 hover:underline transition">
+										<?php echo esc_html( $row['product_title'] ); ?>
+									</a>
+								<?php else : ?>
+									<?php echo esc_html( $row['product_title'] ); ?>
+								<?php endif; ?>
+							</td>
+							<td class="py-3 px-4 text-xs text-slate-600"><?php echo esc_html( $row['category'] ); ?></td>
 							<td class="py-3 px-4 font-bold text-slate-900" dir="ltr" style="text-align:right;"><?php echo esc_html( $row['size'] ); ?></td>
 							<td class="py-3 px-4 text-slate-500"><?php echo esc_html( number_format_i18n( $row['base_price'] ) ); ?></td>
 							<td class="py-3 px-4 font-extrabold text-brand-700 text-base bg-rose-50/30"><?php echo esc_html( number_format_i18n( $row['official_price'] ) ); ?></td>

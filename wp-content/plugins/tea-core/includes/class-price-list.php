@@ -120,6 +120,26 @@ class TEA_Price_List {
 		$off_cats     = (array) $settings['official_category_percents'];
 		$unoff_cats   = (array) $settings['unofficial_category_percents'];
 
+		// نگاشت ۱ به ۱ ردیف‌های لیست قیمت به لینک صفحه محصول در سایت
+		$product_links = [];
+		$linked_posts  = get_posts( [
+			'post_type'      => 'tea_product',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'meta_key'       => '_tea_price_cat',
+			'fields'         => 'ids',
+		] );
+		foreach ( $linked_posts as $pid ) {
+			$p_cat  = get_post_meta( $pid, '_tea_price_cat', true );
+			$p_size = get_post_meta( $pid, '_tea_price_size', true );
+			if ( '' !== $p_cat && '' !== $p_size ) {
+				$product_links[ $p_cat . '|' . $p_size ] = [
+					'url'   => get_permalink( $pid ),
+					'title' => get_the_title( $pid ),
+				];
+			}
+		}
+
 		$rows = [];
 		foreach ( $items as $item ) {
 			$cat        = $item['category'] ?? '';
@@ -134,9 +154,14 @@ class TEA_Price_List {
 				? (float) $unoff_cats[ $cat ]
 				: $unoff_global;
 
+			$key  = $cat . '|' . $size;
+			$link = $product_links[ $key ] ?? null;
+
 			$rows[] = [
 				'category'           => $cat,
 				'size'               => $size,
+				'product_title'      => $link ? $link['title'] : sprintf( '%s %s خراسان افشارنژاد', $cat, $size ),
+				'product_url'        => $link ? $link['url'] : '',
 				'base_price'         => $base_price,
 				'official_percent'   => $off_pct,
 				'unofficial_percent' => $unoff_pct,

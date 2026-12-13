@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v3';
+	const OPT_SEEDED = 'tea_catalog_seeded_v4';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -111,6 +111,8 @@ class TEA_Catalog_Seeder {
 					$products[] = [
 						'title'       => $title,
 						'category'    => $cat,
+						'price_cat'   => $cat,
+						'price_size'  => $size,
 						'excerpt'     => sprintf( '%s با سطح مقطع %s میلی‌متر مربع؛ %s', $title, $size, $tpl['desc'] ),
 						'content'     => sprintf( '%s تولید شرکت صنعتی الکتریک خراسان (افشارنژاد) مطابق استاندارد %s با هادی مس خالص عرضه می‌شود. %s برای دریافت فایل دیتاشیت فنی و ثبت سفارش با بخش فروش تأمین الکتریک البرز تماس بگیرید.', $title, $tpl['standard'], $tpl['desc'] ),
 						'standard'    => $tpl['standard'],
@@ -218,6 +220,10 @@ class TEA_Catalog_Seeder {
 			$existing = get_page_by_title( $item['title'], OBJECT, 'tea_product' );
 			if ( $existing ) {
 				update_post_meta( $existing->ID, '_tea_default_image', $item['image'] );
+				if ( ! empty( $item['price_cat'] ) ) {
+					update_post_meta( $existing->ID, '_tea_price_cat', $item['price_cat'] );
+					update_post_meta( $existing->ID, '_tea_price_size', $item['price_size'] );
+				}
 				continue;
 			}
 
@@ -237,6 +243,10 @@ class TEA_Catalog_Seeder {
 				update_post_meta( $post_id, '_tea_insulation', $item['insulation'] );
 				update_post_meta( $post_id, '_tea_extra_specs', $item['extra_specs'] );
 				update_post_meta( $post_id, '_tea_default_image', $item['image'] );
+				if ( ! empty( $item['price_cat'] ) ) {
+					update_post_meta( $post_id, '_tea_price_cat', $item['price_cat'] );
+					update_post_meta( $post_id, '_tea_price_size', $item['price_size'] );
+				}
 			}
 		}
 	}

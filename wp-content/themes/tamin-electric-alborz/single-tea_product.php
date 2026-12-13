@@ -53,12 +53,17 @@ while ( have_posts() ) : the_post();
 					</div>
 				<?php endif; ?>
 
-				<div class="flex flex-wrap gap-3 pt-2">
+				<div class="flex flex-wrap gap-3 pt-2 no-print">
 					<?php if ( $datasheet ) : ?>
 						<a href="<?php echo esc_url( $datasheet ); ?>" target="_blank" rel="noopener"
 						   class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">
-							دانلود فایل دیتاشیت (PDF)
+							دانلود فایل دیتاشیت کارخانه (PDF)
 						</a>
+					<?php else : ?>
+						<button type="button" onclick="window.print()"
+								class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">
+							دریافت / چاپ دیتاشیت فنی (PDF)
+						</button>
 					<?php endif; ?>
 					<a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>"
 					   class="bg-brand-700 hover:bg-brand-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">

@@ -17,6 +17,63 @@ html, body {
 	padding-right: 1rem;
 }
 
+/* صفحه‌بندی مدرن برای آرشیو محصولات و بلاگ */
+.navigation.pagination {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+.navigation.pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background: #ffffff;
+	padding: 0.65rem 0.85rem;
+	border-radius: 1rem;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.navigation.pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5rem;
+	height: 2.5rem;
+	padding: 0 0.75rem;
+	border-radius: 0.65rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #334155;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	text-decoration: none;
+	transition: all 0.15s ease;
+}
+
+.navigation.pagination a.page-numbers:hover {
+	background: #fdf2f5;
+	border-color: #7D1138;
+	color: #7D1138;
+}
+
+.navigation.pagination .page-numbers.current {
+	background: #7D1138;
+	border-color: #7D1138;
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(125, 17, 56, 0.25);
+}
+
+.navigation.pagination .page-numbers.dots {
+	background: transparent;
+	border-color: transparent;
+	color: #94a3b8;
+	min-width: 1.5rem;
+}
+
 @media print {
 	.no-print, header, footer {
 		display: none !important;
