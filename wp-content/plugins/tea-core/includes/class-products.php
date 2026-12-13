@@ -206,4 +206,59 @@ class TEA_Products {
 		}
 		return $specs;
 	}
+
+	/**
+	 * Return standard IEC 60228 / ISIRI 3084 engineering datasheet values based on cross-section size.
+	 */
+	public static function get_engineering_datasheet( $post_id ) {
+		$size_raw = get_post_meta( $post_id, '_tea_price_size', true );
+		if ( ! $size_raw ) {
+			return [];
+		}
+
+		// Extract main phase conductor cross-section (e.g. "3 x 2.5" -> "2.5", "3 x 50+25" -> "50")
+		$main_cs = '';
+		if ( preg_match( '/(\d+(?:\.\d+)?)\s*(?:\+\d+)?$/', trim( $size_raw ), $m ) ) {
+			$main_cs = $m[1];
+		} elseif ( preg_match( '/x\s*(\d+(?:\.\d+)?)/i', $size_raw, $m ) ) {
+			$main_cs = $m[1];
+		}
+
+		// Standard IEC 60228 Max DC Resistance at 20°C (Ohm/km) & approx. Ampacity in air (A)
+		$iec_table = [
+			'0.75' => [ 'res_c5' => '26.0',  'res_c1' => '24.5',  'amp' => '10' ],
+			'1'    => [ 'res_c5' => '19.5',  'res_c1' => '18.1',  'amp' => '13' ],
+			'1.5'  => [ 'res_c5' => '13.3',  'res_c1' => '12.1',  'amp' => '17.5' ],
+			'2.5'  => [ 'res_c5' => '7.98',  'res_c1' => '7.41',  'amp' => '24' ],
+			'4'    => [ 'res_c5' => '4.95',  'res_c1' => '4.61',  'amp' => '32' ],
+			'6'    => [ 'res_c5' => '3.30',  'res_c1' => '3.08',  'amp' => '41' ],
+			'10'   => [ 'res_c5' => '1.91',  'res_c1' => '1.83',  'amp' => '57' ],
+			'16'   => [ 'res_c5' => '1.21',  'res_c1' => '1.15',  'amp' => '76' ],
+			'25'   => [ 'res_c5' => '0.780', 'res_c1' => '0.727', 'amp' => '101' ],
+			'35'   => [ 'res_c5' => '0.554', 'res_c1' => '0.524', 'amp' => '125' ],
+			'50'   => [ 'res_c5' => '0.386', 'res_c1' => '0.387', 'amp' => '151' ],
+			'70'   => [ 'res_c5' => '0.272', 'res_c1' => '0.268', 'amp' => '192' ],
+			'95'   => [ 'res_c5' => '0.206', 'res_c1' => '0.193', 'amp' => '232' ],
+			'120'  => [ 'res_c5' => '0.161', 'res_c1' => '0.153', 'amp' => '269' ],
+			'150'  => [ 'res_c5' => '0.129', 'res_c1' => '0.124', 'amp' => '309' ],
+			'185'  => [ 'res_c5' => '0.106', 'res_c1' => '0.0991','amp' => '353' ],
+			'240'  => [ 'res_c5' => '0.0801','res_c1' => '0.0754','amp' => '415' ],
+			'300'  => [ 'res_c5' => '0.0641','res_c1' => '0.0601','amp' => '477' ],
+		];
+
+		$cat        = get_post_meta( $post_id, '_tea_price_cat', true );
+		$is_rigid   = ( 'کابل زمینی' === $cat );
+		$row        = $iec_table[ $main_cs ] ?? null;
+		$datasheet  = [];
+
+		$datasheet['سایز و آرایش رشته‌ها'] = $size_raw . ' mm²';
+		if ( $row ) {
+			$datasheet['حداکثر مقاومت هادی در ۲۰°C'] = ( $is_rigid ? $row['res_c1'] : $row['res_c5'] ) . ' Ω/km';
+			$datasheet['جریان مجاز تقریبی در هوا (۳۰°C)'] = $row['amp'] . ' آمپر';
+		}
+		$datasheet['حداقل شعاع خمش مجاز'] = $is_rigid ? '12 × قطر خارجی کابل' : '6 × قطر خارجی کابل';
+		$datasheet['تست ولتاژ عایق']      = $is_rigid ? '4 کیلوولت AC به مدت ۵ دقیقه' : '2.5 کیلوولت AC به مدت ۵ دقیقه';
+
+		return $datasheet;
+	}
 }

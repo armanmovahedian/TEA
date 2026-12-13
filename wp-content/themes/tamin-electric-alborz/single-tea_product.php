@@ -7,9 +7,26 @@ get_header();
 while ( have_posts() ) : the_post();
 	$datasheet = get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
 	$specs     = class_exists( 'TEA_Products' ) ? TEA_Products::get_parsed_specs( get_the_ID() ) : [];
+	$eng_data  = class_exists( 'TEA_Products' ) ? TEA_Products::get_engineering_datasheet( get_the_ID() ) : [];
+	$all_specs = array_merge( $specs, $eng_data );
 ?>
 
 <main class="tea-container py-10">
+	<!-- سربرگ اختصاصی فقط در حالت چاپ / خروجی PDF دیتاشیت -->
+	<div class="hidden print:flex items-center justify-between border-b-2 border-brand-700 pb-4 mb-6">
+		<div class="flex items-center gap-3">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-tamin.jpg' ); ?>" alt="تأمین الکتریک البرز" class="w-12 h-12 rounded-full">
+			<div>
+				<div class="font-extrabold text-lg text-slate-900">تأمین الکتریک البرز — برگه مشخصات فنی (Datasheet)</div>
+				<div class="text-xs text-slate-600">عامل فروش رسمی سیم و کابل خراسان (افشارنژاد) | شماره ثبت: ۵۹۱۲۴۷</div>
+			</div>
+		</div>
+		<div class="text-xs text-left text-slate-600" dir="ltr">
+			<div>021-33113024 | 09126095968</div>
+			<div>taminelectricalborz.com</div>
+		</div>
+	</div>
+
 	<div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 			<!-- تصویر محصول -->
@@ -35,16 +52,19 @@ while ( have_posts() ) : the_post();
 					<?php the_content(); ?>
 				</div>
 
-				<?php if ( ! empty( $specs ) ) : ?>
+				<?php if ( ! empty( $all_specs ) ) : ?>
 					<div>
-						<h2 class="text-base font-bold text-slate-900 mb-3">جدول مشخصات فنی</h2>
+						<div class="flex items-center justify-between mb-3">
+							<h2 class="text-base font-bold text-slate-900">جدول مشخصات فنی و مهندسی (Datasheet)</h2>
+							<span class="text-[11px] text-slate-500">مطابق استاندارد IEC 60228 / ISIRI</span>
+						</div>
 						<div class="border border-slate-200 rounded-xl overflow-hidden">
 							<table class="w-full text-sm">
 								<tbody class="divide-y divide-slate-200">
-									<?php foreach ( $specs as $label => $val ) : ?>
+									<?php foreach ( $all_specs as $label => $val ) : ?>
 										<tr class="odd:bg-slate-50">
-											<th class="py-2.5 px-4 text-right font-semibold text-slate-700 w-1/3"><?php echo esc_html( $label ); ?></th>
-											<td class="py-2.5 px-4 text-slate-900"><?php echo esc_html( $val ); ?></td>
+											<th class="py-2.5 px-4 text-right font-semibold text-slate-700 w-2/5"><?php echo esc_html( $label ); ?></th>
+											<td class="py-2.5 px-4 text-slate-900 font-medium"><?php echo esc_html( $val ); ?></td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>
