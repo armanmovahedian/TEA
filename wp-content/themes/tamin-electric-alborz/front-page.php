@@ -493,13 +493,13 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			[ 'name' => 'بانک گردشگری', 'file' => 'gardeshgari.png', 'abbr' => 'گردشگری' ],
 			[ 'name' => 'شرکت مزمز', 'file' => 'mazmaz.png', 'abbr' => 'MazMaz' ],
 			[ 'name' => 'شیبابا (شیوا)', 'file' => '', 'abbr' => 'شیبابا' ],
-			[ 'name' => 'گروه صنعتی ماموت', 'file' => '', 'abbr' => 'ماموت' ],
+			[ 'name' => 'گروه صنعتی ماموت', 'file' => 'mammut.png', 'abbr' => 'ماموت' ],
 			[ 'name' => 'کرمان موتور', 'file' => 'kermanmotor.png', 'abbr' => 'KMC' ],
 			[ 'name' => 'بهمن موتور', 'file' => 'bahman.png', 'abbr' => 'بهمن' ],
-			[ 'name' => 'فومن شیمی', 'file' => 'foumenchemie.png', 'abbr' => 'فومن شیمی' ],
+			[ 'name' => 'فومن شیمی', 'file' => 'foumenchemie.png', 'abbr' => 'فومن شیمی', 'dark_bg' => true ],
 			[ 'name' => 'افق کوروش', 'file' => 'ofoghkourosh.png', 'abbr' => 'افق کوروش' ],
-			[ 'name' => 'نیروی هوافضای سپاه', 'file' => '', 'abbr' => 'هوافضا' ],
-			[ 'name' => 'نیروی زمینی ارتش', 'file' => '', 'abbr' => 'نزاجا' ],
+			[ 'name' => 'نیروی هوافضای سپاه', 'file' => 'irgc_aero.png', 'abbr' => 'هوافضا' ],
+			[ 'name' => 'نیروی زمینی ارتش', 'file' => 'nezaja.png', 'abbr' => 'نزاجا' ],
 			[ 'name' => 'سازمان منطقه آزاد کیش', 'file' => '', 'abbr' => 'کیش' ],
 		];
 		?>
@@ -508,7 +508,8 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 				<div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-700 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center transition shadow-sm min-h-[112px]">
 					<?php if ( ! empty( $pt['file'] ) && file_exists( get_template_directory() . '/assets/images/partners/' . $pt['file'] ) ) : ?>
 						<img src="<?php echo esc_url( $img_uri . 'partners/' . $pt['file'] ); ?>"
-							 alt="<?php echo esc_attr( $pt['name'] ); ?>" class="h-11 w-auto max-w-[90px] object-contain">
+							 alt="<?php echo esc_attr( $pt['name'] ); ?>"
+							 class="h-11 w-auto max-w-[95px] object-contain <?php echo ! empty( $pt['dark_bg'] ) ? 'bg-slate-900 rounded-lg px-2 py-1' : ''; ?>">
 					<?php else : ?>
 						<div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 font-extrabold text-[11px] flex items-center justify-center px-1">
 							<?php echo esc_html( $pt['abbr'] ); ?>
