@@ -179,13 +179,25 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 	</div>
 </section>
 
-<!-- ۴. محاسبه‌گر آنلاین کشش جریان برق و انتخاب مقطع سیم و کابل -->
+<!-- ۴. جعبه ابزار مهندسی سیم و کابل (کشش جریان، محاسبه وزن هر متر و جدول جریان) -->
 <section id="tea-calculator" class="tea-container py-14">
-	<div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+	<div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+		<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-100 pb-5">
+			<div>
+				<span class="text-xs font-bold text-brand-700">ابزارهای مهندسی آنلاین</span>
+				<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">محاسبه کشش جریان، وزن کابل و جدول آمپراژ</h2>
+			</div>
+			<div class="flex flex-wrap gap-2" id="tea-tool-tabs">
+				<button type="button" data-tool-tab="current" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-700 text-white transition">۱. محاسبه کشش جریان برق</button>
+				<button type="button" data-tool-tab="weight" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۲. محاسبه وزن هر متر کابل</button>
+				<button type="button" data-tool-tab="ampacity" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۳. جدول جریان مجاز</button>
+			</div>
+		</div>
+
+		<!-- ابزار ۱: محاسبه کشش جریان -->
+		<div id="tool-panel-current" class="tea-tool-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 			<div class="lg:col-span-5 space-y-4">
-				<span class="text-xs font-bold text-brand-700">ابزار مهندسی آنلاین</span>
-				<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">محاسبه کشش جریان برق و انتخاب سطح مقطع کابل</h2>
+				<h3 class="text-xl font-extrabold text-slate-900">محاسبه کشش جریان برق و انتخاب سطح مقطع کابل</h3>
 				<p class="text-sm text-slate-600 leading-7">
 					توان مصرفی و طول مسیر پروژه خود را وارد کنید تا بر اساس استاندارد افت ولتاژ مجاز و ظرفیت جریان سیم و کابل مسی افشارنژاد، مناسب‌ترین سطح مقطع به شما پیشنهاد شود.
 				</p>
@@ -238,6 +250,124 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 						ثبت استعلام همین سایز
 					</a>
 				</div>
+			</div>
+		</div>
+
+		<!-- ابزار ۲: محاسبه وزن هر متر کابل و وزن کل -->
+		<div id="tool-panel-weight" class="tea-tool-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+			<div class="lg:col-span-5 space-y-4">
+				<h3 class="text-xl font-extrabold text-slate-900">محاسبه وزن هر متر و وزن کل سیم و کابل</h3>
+				<p class="text-sm text-slate-600 leading-7">
+					تعداد رشته، سطح مقطع و متراژ مورد نیاز را انتخاب کنید تا وزن تقریبی هر متر (شامل وزن مس خالص + عایق و روکش) و وزن کل محموله جهت برآورد حمل‌ونقل محاسبه شود.
+				</p>
+				<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+					<div>• محاسبه بر اساس چگالی مس استاندارد (8.89 g/cm³) و روکش PVC/XLPE</div>
+					<div>• امکان محاسبه برای تک‌رشته تا ۵ رشته و متراژ دلخواه</div>
+				</div>
+			</div>
+
+			<div class="lg:col-span-7 bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-5">
+				<div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+					<div>
+						<label class="block text-xs font-bold text-slate-700 mb-1.5">نوع محصول</label>
+						<select id="wcalc-type" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+							<option value="sim">سیم تک‌رشته (افشان/مفتول)</option>
+							<option value="cable" selected>کابل افشان / زمینی</option>
+							<option value="armored">کابل زره‌دار (آرموردار)</option>
+						</select>
+					</div>
+					<div>
+						<label class="block text-xs font-bold text-slate-700 mb-1.5">تعداد رشته</label>
+						<select id="wcalc-cores" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+							<option value="1">1 رشته</option>
+							<option value="2">2 رشته</option>
+							<option value="3" selected>3 رشته</option>
+							<option value="4">4 رشته</option>
+							<option value="5">5 رشته</option>
+						</select>
+					</div>
+					<div>
+						<label class="block text-xs font-bold text-slate-700 mb-1.5">سطح مقطع (mm²)</label>
+						<select id="wcalc-cs" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white" dir="ltr">
+							<?php foreach ( [ '0.75', '1', '1.5', '2.5', '4', '6', '10', '16', '25', '35', '50', '70', '95', '120', '150', '185', '240', '300' ] as $cs ) : ?>
+								<option value="<?php echo esc_attr( $cs ); ?>" <?php selected( $cs, '2.5' ); ?>><?php echo esc_html( $cs ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+					<div>
+						<label class="block text-xs font-bold text-slate-700 mb-1.5">متراژ (متر)</label>
+						<input type="number" id="wcalc-len" value="100" min="1" step="10"
+							   class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white">
+					</div>
+				</div>
+
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white rounded-xl p-4 border border-slate-200 text-center">
+					<div>
+						<div class="text-xs text-slate-500">وزن هر متر کابل</div>
+						<div id="wcalc-per-m" class="text-lg font-extrabold text-brand-700 mt-1">0.165 kg/m</div>
+					</div>
+					<div>
+						<div class="text-xs text-slate-500">وزن مس خالص (در هر متر)</div>
+						<div id="wcalc-copper-m" class="text-lg font-extrabold text-slate-900 mt-1">0.067 kg/m</div>
+					</div>
+					<div>
+						<div class="text-xs text-slate-500">وزن کل متراژ انتخابی</div>
+						<div id="wcalc-total" class="text-xl font-extrabold text-emerald-700 mt-1">16.5 کیلوگرم</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ابزار ۳: جدول استاندارد جریان مجاز (Ampacity Table) -->
+		<div id="tool-panel-ampacity" class="tea-tool-panel hidden space-y-4">
+			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+				<div>
+					<h3 class="text-xl font-extrabold text-slate-900">جدول استاندارد جریان مجاز سیم و کابل مسی (IEC 60364 / ISIRI)</h3>
+					<p class="text-xs text-slate-500 mt-1">مقادیر بر اساس هادی مس خالص در دمای محیط ۳۰ درجه در هوا و ۲۰ درجه در خاک</p>
+				</div>
+			</div>
+			<div class="overflow-x-auto border border-slate-200 rounded-2xl">
+				<table class="w-full text-xs sm:text-sm text-center">
+					<thead class="bg-slate-900 text-white">
+						<tr>
+							<th class="py-3 px-3">سطح مقطع (mm²)</th>
+							<th class="py-3 px-3">جریان مجاز در هوا (آمپر)</th>
+							<th class="py-3 px-3">جریان مجاز در خاک (آمپر)</th>
+							<th class="py-3 px-3">حداکثر مقاومت کلاس ۵ (Ω/km)</th>
+							<th class="py-3 px-3">حداکثر مقاومت کلاس ۱/۲ (Ω/km)</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-slate-100">
+						<?php
+						$amp_rows = [
+							[ '1.5', '17.5 A', '24 A', '13.3', '12.1' ],
+							[ '2.5', '24 A', '32 A', '7.98', '7.41' ],
+							[ '4', '32 A', '42 A', '4.95', '4.61' ],
+							[ '6', '41 A', '54 A', '3.30', '3.08' ],
+							[ '10', '57 A', '73 A', '1.91', '1.83' ],
+							[ '16', '76 A', '96 A', '1.21', '1.15' ],
+							[ '25', '101 A', '125 A', '0.780', '0.727' ],
+							[ '35', '125 A', '152 A', '0.554', '0.524' ],
+							[ '50', '151 A', '182 A', '0.386', '0.387' ],
+							[ '70', '192 A', '225 A', '0.272', '0.268' ],
+							[ '95', '232 A', '269 A', '0.206', '0.193' ],
+							[ '120', '269 A', '308 A', '0.161', '0.153' ],
+							[ '150', '309 A', '348 A', '0.129', '0.124' ],
+							[ '185', '353 A', '393 A', '0.106', '0.0991' ],
+							[ '240', '415 A', '456 A', '0.0801', '0.0754' ],
+							[ '300', '477 A', '515 A', '0.0641', '0.0601' ],
+						];
+						foreach ( $amp_rows as $ar ) : ?>
+							<tr class="odd:bg-slate-50 hover:bg-rose-50/40">
+								<td class="py-2.5 px-3 font-extrabold text-slate-900" dir="ltr"><?php echo esc_html( $ar[0] ); ?></td>
+								<td class="py-2.5 px-3 font-bold text-brand-700" dir="ltr"><?php echo esc_html( $ar[1] ); ?></td>
+								<td class="py-2.5 px-3 font-bold text-slate-800" dir="ltr"><?php echo esc_html( $ar[2] ); ?></td>
+								<td class="py-2.5 px-3 text-slate-600" dir="ltr"><?php echo esc_html( $ar[3] ); ?></td>
+								<td class="py-2.5 px-3 text-slate-600" dir="ltr"><?php echo esc_html( $ar[4] ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
 			</div>
 		</div>
 	</div>
@@ -309,27 +439,22 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 <!-- ۶. سکشن کال‌تو‌اکشن (CTA) و شبکه‌های اجتماعی -->
 <section class="tea-container pb-14">
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-		<!-- شبکه‌های اجتماعی با فایل‌های رسمی آیکون -->
-		<div class="lg:col-span-4 grid grid-cols-4 gap-3">
-			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
-			   class="bg-sky-50/80 hover:bg-sky-100 border border-sky-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
-				<img src="<?php echo esc_url( $img_uri . 'icon-telegram.svg' ); ?>" alt="تلگرام" class="w-9 h-9 object-contain">
-				<span class="text-xs font-bold text-slate-800">تلگرام</span>
-			</a>
-			<a href="https://wa.me/989126095968" target="_blank" rel="noopener"
+		<!-- شبکه‌های اجتماعی با لینک مستقیم (واتساپ، بله، تلگرام) -->
+		<div class="lg:col-span-4 grid grid-cols-3 gap-3">
+			<a href="https://wa.me/989107033357" target="_blank" rel="noopener"
 			   class="bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
 				<img src="<?php echo esc_url( $img_uri . 'icon-whatsapp.svg' ); ?>" alt="واتساپ" class="w-9 h-9 object-contain">
 				<span class="text-xs font-bold text-slate-800">واتساپ</span>
 			</a>
-			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
-			   class="bg-rose-50/80 hover:bg-rose-100 border border-rose-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
-				<img src="<?php echo esc_url( $img_uri . 'icon-instagram.svg' ); ?>" alt="اینستاگرام" class="w-9 h-9 object-contain">
-				<span class="text-xs font-bold text-slate-800">اینستاگرام</span>
-			</a>
-			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
+			<a href="https://ble.ir/09107033357" target="_blank" rel="noopener"
 			   class="bg-teal-50/80 hover:bg-teal-100 border border-teal-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
 				<img src="<?php echo esc_url( $img_uri . 'icon-bale.svg' ); ?>" alt="بله" class="w-9 h-9 object-contain">
 				<span class="text-xs font-bold text-slate-800">بله</span>
+			</a>
+			<a href="https://t.me/+989107033357" target="_blank" rel="noopener"
+			   class="bg-sky-50/80 hover:bg-sky-100 border border-sky-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
+				<img src="<?php echo esc_url( $img_uri . 'icon-telegram.svg' ); ?>" alt="تلگرام" class="w-9 h-9 object-contain">
+				<span class="text-xs font-bold text-slate-800">تلگرام</span>
 			</a>
 		</div>
 
@@ -349,29 +474,49 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 
 <!-- ۷. بخش همکاری و مشتریان -->
 <section class="tea-container pb-14">
-	<div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-			<div class="lg:col-span-4 grid grid-cols-3 gap-3">
-				<?php foreach ( [ 'پروژه‌های نیروگاهی', 'پیمانکاران برق', 'صنایع فولاد' ] as $partner ) : ?>
-					<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center text-xs font-bold text-slate-500 flex items-center justify-center h-20">
-						<?php echo esc_html( $partner ); ?>
-					</div>
-				<?php endforeach; ?>
-			</div>
+	<div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+		<div class="text-center max-w-2xl mx-auto space-y-2">
+			<span class="text-xs font-bold text-brand-700">همراهان و مشتریان سازمانی</span>
+			<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">برندها و سازمان‌هایی که به ما اعتماد کرده‌اند</h2>
+			<p class="text-xs sm:text-sm text-slate-500 leading-6">افتخار تأمین سیم و کابل استاندارد برای مجموعه‌های بانکی، خودروسازی، نفت و انرژی، صنایع غذایی و نهادهای ملی کشور</p>
+		</div>
 
-			<div class="lg:col-span-4 text-center bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-2">
-				<span class="text-xs font-bold text-brand-700">همراهان</span>
-				<h2 class="text-xl font-extrabold text-slate-900">مشتریانی که به ما اعتماد کرده‌اند</h2>
-				<p class="text-xs text-slate-500 leading-6">از پروژه‌های زیرساختی و ساختمانی تا صنایع بزرگ؛ همراه تأمین مطمئن صنعت برق ایران</p>
-			</div>
-
-			<div class="lg:col-span-4 grid grid-cols-3 gap-3">
-				<?php foreach ( [ 'ساختمان و برج', 'تاسیسات صنعتی', 'شبکه توزیع' ] as $partner ) : ?>
-					<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center text-xs font-bold text-slate-500 flex items-center justify-center h-20">
-						<?php echo esc_html( $partner ); ?>
-					</div>
-				<?php endforeach; ?>
-			</div>
+		<?php
+		$partners = [
+			[ 'name' => 'ملی پالایش و پخش فرآورده‌های نفتی', 'file' => 'niordc.png', 'abbr' => 'نفت' ],
+			[ 'name' => 'شرکت نفت ایرانول', 'file' => 'iranol.jpg', 'abbr' => 'ایرانول' ],
+			[ 'name' => 'بانک رفاه کارگران', 'file' => 'refah.png', 'abbr' => 'رفاه' ],
+			[ 'name' => 'بانک پاسارگاد', 'file' => 'pasargad.png', 'abbr' => 'پاسارگاد' ],
+			[ 'name' => 'بانک صادرات ایران', 'file' => 'saderat.png', 'abbr' => 'صادرات' ],
+			[ 'name' => 'بانک اقتصاد نوین', 'file' => 'enbank.png', 'abbr' => 'اقتصاد نوین' ],
+			[ 'name' => 'بانک شهر', 'file' => '', 'abbr' => 'بانک شهر' ],
+			[ 'name' => 'بانک گردشگری', 'file' => 'gardeshgari.png', 'abbr' => 'گردشگری' ],
+			[ 'name' => 'شرکت مزمز', 'file' => '', 'abbr' => 'MazMaz' ],
+			[ 'name' => 'شیبابا (شیوا)', 'file' => '', 'abbr' => 'شیبابا' ],
+			[ 'name' => 'گروه صنعتی ماموت', 'file' => '', 'abbr' => 'ماموت' ],
+			[ 'name' => 'کرمان موتور', 'file' => '', 'abbr' => 'KMC' ],
+			[ 'name' => 'بهمن موتور', 'file' => '', 'abbr' => 'بهمن' ],
+			[ 'name' => 'فومن شیمی', 'file' => '', 'abbr' => 'فومن شیمی' ],
+			[ 'name' => 'افق کوروش', 'file' => 'ofoghkourosh.ico', 'abbr' => 'افق کوروش' ],
+			[ 'name' => 'نیروی هوافضای سپاه', 'file' => '', 'abbr' => 'هوافضا' ],
+			[ 'name' => 'نیروی زمینی ارتش', 'file' => '', 'abbr' => 'نزاجا' ],
+			[ 'name' => 'سازمان منطقه آزاد کیش', 'file' => '', 'abbr' => 'کیش' ],
+		];
+		?>
+		<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5">
+			<?php foreach ( $partners as $pt ) : ?>
+				<div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-700 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center transition shadow-sm min-h-[112px]">
+					<?php if ( ! empty( $pt['file'] ) && file_exists( get_template_directory() . '/assets/images/partners/' . $pt['file'] ) ) : ?>
+						<img src="<?php echo esc_url( $img_uri . 'partners/' . $pt['file'] ); ?>"
+							 alt="<?php echo esc_attr( $pt['name'] ); ?>" class="h-11 w-auto max-w-[90px] object-contain">
+					<?php else : ?>
+						<div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 font-extrabold text-[11px] flex items-center justify-center px-1">
+							<?php echo esc_html( $pt['abbr'] ); ?>
+						</div>
+					<?php endif; ?>
+					<span class="text-[11px] font-bold text-slate-700 leading-5"><?php echo esc_html( $pt['name'] ); ?></span>
+				</div>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
@@ -417,6 +562,24 @@ if ( $recent_posts->have_posts() ) : ?>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+	// ۰. سوئیچ تب‌های جعبه ابزار مهندسی
+	const toolTabs = document.querySelectorAll('.tea-tool-tab');
+	const toolPanels = document.querySelectorAll('.tea-tool-panel');
+	toolTabs.forEach(btn => {
+		btn.addEventListener('click', function() {
+			const target = this.getAttribute('data-tool-tab');
+			toolTabs.forEach(t => {
+				t.classList.remove('bg-brand-700', 'text-white');
+				t.classList.add('bg-slate-100', 'text-slate-700');
+			});
+			this.classList.remove('bg-slate-100', 'text-slate-700');
+			this.classList.add('bg-brand-700', 'text-white');
+			toolPanels.forEach(p => {
+				p.classList.toggle('hidden', p.id !== 'tool-panel-' + target);
+			});
+		});
+	});
+
 	// ۱. منطق ماشین‌حساب کشش جریان و انتخاب مقطع کابل
 	const phaseEl = document.getElementById('calc-phase');
 	const kwEl = document.getElementById('calc-kw');
@@ -442,7 +605,6 @@ document.addEventListener('DOMContentLoaded', function() {
 		for (let i = 0; i < sizes.length; i++) {
 			const s = sizes[i];
 			if (maxAmps[s] < amp) continue;
-			// افت ولتاژ تقریبی مس (rho = 0.0175)
 			const factor = (phase === 3) ? Math.sqrt(3) : 2;
 			const vdrop = (factor * len * amp * 0.0175) / s;
 			const pct = (vdrop / voltage) * 100;
@@ -460,6 +622,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	[phaseEl, kwEl, lenEl].forEach(el => el.addEventListener('input', calculateCable));
 	calculateCable();
+
+	// ۱.۵ منطق ماشین‌حساب وزن هر متر کابل
+	const wType = document.getElementById('wcalc-type');
+	const wCores = document.getElementById('wcalc-cores');
+	const wCs = document.getElementById('wcalc-cs');
+	const wLen = document.getElementById('wcalc-len');
+	const wPerM = document.getElementById('wcalc-per-m');
+	const wCopperM = document.getElementById('wcalc-copper-m');
+	const wTotal = document.getElementById('wcalc-total');
+
+	function calculateWeight() {
+		if (wType.value === 'sim') {
+			wCores.value = '1';
+		}
+		const cores = parseInt(wCores.value, 10);
+		const cs = parseFloat(wCs.value) || 2.5;
+		const len = Math.max(1, parseFloat(wLen.value) || 1);
+		// وزن مس خالص هر متر (kg) = تعداد رشته * سطح مقطع (mm2) * 8.89 / 1000
+		const copperPerM = (cores * cs * 8.89) / 1000;
+		// ضریب عایق و روکش (سیم تک‌رشته ~ 1.32، کابل PVC ~ 1.72، کابل آرموردار ~ 2.45)
+		const sheathFactor = (wType.value === 'sim') ? 1.32 : (wType.value === 'armored' ? 2.45 : 1.72);
+		const totalPerM = copperPerM * sheathFactor;
+		const totalWeight = totalPerM * len;
+
+		wPerM.textContent = totalPerM.toFixed(3) + ' kg/m';
+		wCopperM.textContent = copperPerM.toFixed(3) + ' kg/m';
+		wTotal.textContent = totalWeight.toFixed(1) + ' کیلوگرم';
+	}
+
+	[wType, wCores, wCs, wLen].forEach(el => el.addEventListener('input', calculateWeight));
+	[wType, wCores, wCs].forEach(el => el.addEventListener('change', calculateWeight));
+	calculateWeight();
 
 	// ۲. فیلتر تب‌های گواهینامه‌ها
 	const certTabs = document.querySelectorAll('.tea-cert-tab');

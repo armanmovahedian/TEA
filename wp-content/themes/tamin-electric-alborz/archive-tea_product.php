@@ -74,7 +74,7 @@ $terms = get_terms( [
 									<strong class="text-brand-700 font-extrabold"><?php echo esc_html( number_format_i18n( $prices['official_price'] ) ); ?></strong>
 								</div>
 								<div>
-									<span class="text-[10px] text-slate-500 block">فاکتور غیررسمی (<?php echo esc_html( $prices['unit'] ); ?>)</span>
+									<span class="text-[10px] text-slate-500 block">با اعمال ۱۰٪ مالیات (<?php echo esc_html( $prices['unit'] ); ?>)</span>
 									<strong class="text-slate-900 font-extrabold"><?php echo esc_html( number_format_i18n( $prices['unofficial_price'] ) ); ?></strong>
 								</div>
 							</div>

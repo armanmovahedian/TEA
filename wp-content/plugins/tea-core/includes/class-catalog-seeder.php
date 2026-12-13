@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v9';
+	const OPT_SEEDED = 'tea_catalog_seeded_v10';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -238,7 +238,14 @@ class TEA_Catalog_Seeder {
 	}
 
 	public static function seed_products() {
-		@set_time_limit( 90 );
+		@set_time_limit( 120 );
+
+		// حذف سیم خودرویی در صورت وجود از نسخه‌های قبلی
+		$auto_wire = get_page_by_title( 'سیم خودرویی خراسان افشارنژاد (FLRY)', OBJECT, 'tea_product' );
+		if ( $auto_wire ) {
+			wp_delete_post( $auto_wire->ID, true );
+		}
+
 		$products      = [];
 		$datasheet_map = self::load_datasheet_map();
 
@@ -396,21 +403,8 @@ class TEA_Catalog_Seeder {
 				'image'       => 'product-cable-fire.jpg',
 			],
 			[
-				'title'       => 'سیم خودرویی خراسان افشارنژاد (FLRY)',
-				'category'    => 'سیم خودرویی',
-				'excerpt'     => 'سیم نازک با عایق مقاوم در برابر روغن، بنزین و حرارت موتور مخصوص دسته‌سیم خودرو.',
-				'standard'    => 'ISO 6722 / DIN 72551',
-				'voltage'     => 'تا 60 ولت DC',
-				'conductor'   => 'مس آنیل‌شده افشان ظریف',
-				'insulation'  => 'PVC مقاوم حرارتی و روغنی',
-				'desc'        => 'مقاوم در برابر سایش، روغن موتور، بنزین و لرزش‌های مداوم سیستم برق خودرو.',
-				'apps'        => 'تولید دسته‌سیم خودروهای سواری و سنگین و تجهیزات برقی خودرویی.',
-				'extra_specs' => "دمای کاری : -40 تا +105 درجه سانتی‌گراد\nمقاومت در برابر سوخت و روغن : بله",
-				'image'       => 'product-sim-afshan.jpg',
-			],
-			[
-				'title'       => 'گرانول PVC و عایق کابل خراسان افشارنژاد',
-				'category'    => 'گرانول',
+				'title'         => 'گرانول PVC و عایق کابل خراسان افشارنژاد',
+				'category'      => 'گرانول',
 				'excerpt'     => 'گرانول‌های تخصصی PVC و آمیزه‌های پلیمری با گرید عایق و روکش مخصوص تولید سیم و کابل استاندارد.',
 				'standard'    => 'ISIRI 607 / IEC 60227 / IEC 60502',
 				'voltage'     => 'مواد اولیه پلیمری',
@@ -428,7 +422,83 @@ class TEA_Catalog_Seeder {
 		}
 		unset( $sp );
 
-		$all_products = array_merge( $products, $specialized );
+		// ۳. افزودن تمامی محصولات تکمیلی افشارنژاد از فایل برقسان (تمامی سایزهای سیم مفتولی، نیمه‌افشان، آرموردار، آلومینیومی و ضدحریق)
+		$bgs_file = TEA_CORE_PATH . 'data/barghsan-afsharnejad-specs.json';
+		$bgs_extra = [];
+		$seen_titles = [];
+		foreach ( $products as $p ) {
+			$seen_titles[ $p['title'] ] = true;
+		}
+		if ( file_exists( $bgs_file ) ) {
+			$bgs_rows = json_decode( file_get_contents( $bgs_file ), true );
+			if ( is_array( $bgs_rows ) ) {
+				foreach ( $bgs_rows as $row ) {
+					$b_title = trim( $row['title'] ?? '' );
+					$b_pdf   = trim( $row['datasheet_pdf'] ?? '' );
+					$b_specs = $row['specs'] ?? [];
+					if ( ! $b_title || isset( $seen_titles[ $b_title ] ) ) {
+						continue;
+					}
+					// دسته‌بندی خودکار محصولات تکمیلی (مفتولی، نیمه‌افشان، آرموردار، آلومینیومی و ...)
+					if ( false !== mb_strpos( $b_title, 'مفتول' ) ) {
+						$b_cat = 'سیم مفتولی';
+						$b_img = 'product-sim-afshan.jpg';
+					} elseif ( false !== mb_strpos( $b_title, 'نیمه افشان' ) || false !== mb_strpos( $b_title, 'نیمه‌افشان' ) ) {
+						$b_cat = 'سیم نیمه‌افشان';
+						$b_img = 'product-sim-afshan.jpg';
+					} elseif ( false !== mb_strpos( $b_title, 'آرموردار' ) ) {
+						$b_cat = 'کابل آرموردار';
+						$b_img = 'product-cable-armored.jpg';
+					} elseif ( false !== mb_strpos( $b_title, 'ضد حریق' ) || false !== mb_strpos( $b_title, 'ضدحریق' ) ) {
+						$b_cat = 'کابل تخصصی و ضد حریق';
+						$b_img = 'product-cable-fire.jpg';
+					} elseif ( false !== mb_strpos( $b_title, 'آلومینیوم' ) ) {
+						$b_cat = 'کابل آلومینیومی';
+						$b_img = 'product-cable-zamini.jpg';
+					} else {
+						continue; // بقیه سایزها قبلاً در $products تولید شده‌اند
+					}
+
+					$seen_titles[ $b_title ] = true;
+					$tpl_b = self::get_category_specs_template( $b_cat === 'کابل آلومینیومی' || $b_cat === 'کابل آرموردار' ? 'کابل زمینی' : ( $b_cat === 'سیم مفتولی' || $b_cat === 'سیم نیمه‌افشان' ? 'سیم افشان' : 'کابل افشان' ) );
+
+					$ex_lines = [ 'برند سازنده : شرکت صنعتی الکتریک خراسان (افشارنژاد)' ];
+					if ( ! empty( $b_specs['سطح مقطع mm2'] ) ) {
+						$ex_lines[] = 'سایز / سطح مقطع : ' . $b_specs['سطح مقطع mm2'] . ' میلی‌متر مربع';
+					}
+					if ( ! empty( $b_specs['نوع هادی'] ) ) {
+						$ex_lines[] = 'نوع هادی : ' . $b_specs['نوع هادی'];
+					}
+					if ( ! empty( $b_specs['نوع بسته بندی'] ) ) {
+						$ex_lines[] = 'نوع بسته‌بندی : ' . $b_specs['نوع بسته بندی'];
+					}
+					$w = self::extract_metric( $b_specs, 'وزن هر متر' );
+					$d = self::extract_metric( $b_specs, 'قطر' );
+					if ( $w ) {
+						$ex_lines[] = 'وزن تقریبی هر متر : ' . $w;
+					}
+					if ( $d ) {
+						$ex_lines[] = 'قطر خارجی تقریبی : ' . $d;
+					}
+
+					$bgs_extra[] = [
+						'title'         => $b_title,
+						'category'      => $b_cat,
+						'datasheet_url' => $b_pdf,
+						'excerpt'       => sprintf( '%s تولید کارخانه خراسان افشارنژاد همراه با دیتاشیت فنی و استاندارد ملی.', $b_title ),
+						'content'       => self::build_rich_content( $b_title, $tpl_b, $b_specs['سطح مقطع mm2'] ?? '' ),
+						'standard'      => 'ISIRI 607 / ISIRI 3569 / IEC 60227',
+						'voltage'       => $b_specs['ولتاژ نامی'] ?? $tpl_b['voltage'],
+						'conductor'     => $b_specs['جنس هادی'] ?? $tpl_b['conductor'],
+						'insulation'    => $b_specs['جنس روکش'] ?? $tpl_b['insulation'],
+						'extra_specs'   => implode( "\n", $ex_lines ),
+						'image'         => $b_img,
+					];
+				}
+			}
+		}
+
+		$all_products = array_merge( $products, $specialized, $bgs_extra );
 
 		foreach ( $all_products as $item ) {
 			$existing = get_page_by_title( $item['title'], OBJECT, 'tea_product' );

@@ -51,27 +51,17 @@ while ( have_posts() ) : the_post();
 
 				<?php if ( $prices ) : ?>
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-						<div class="bg-white p-3.5 rounded-xl border border-rose-200 flex items-center justify-between">
-							<div>
-								<span class="text-xs text-slate-500 block">قیمت روز فاکتور رسمی</span>
-								<strong class="text-lg font-extrabold text-brand-700">
-									<?php echo esc_html( number_format_i18n( $prices['official_price'] ) . ' ' . $prices['unit'] ); ?>
-								</strong>
-							</div>
-							<span class="text-xs font-bold bg-rose-100 text-brand-800 px-2 py-1 rounded-lg" dir="ltr">
-								<?php echo esc_html( ( $prices['official_percent'] > 0 ? '+' : '' ) . $prices['official_percent'] ); ?>%
-							</span>
+						<div class="bg-white p-3.5 rounded-xl border border-rose-200">
+							<span class="text-xs text-slate-500 block">قیمت روز فاکتور رسمی</span>
+							<strong class="text-lg font-extrabold text-brand-700">
+								<?php echo esc_html( number_format_i18n( $prices['official_price'] ) . ' ' . $prices['unit'] ); ?>
+							</strong>
 						</div>
-						<div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
-							<div>
-								<span class="text-xs text-slate-500 block">قیمت روز فاکتور غیررسمی</span>
-								<strong class="text-lg font-extrabold text-slate-900">
-									<?php echo esc_html( number_format_i18n( $prices['unofficial_price'] ) . ' ' . $prices['unit'] ); ?>
-								</strong>
-							</div>
-							<span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-1 rounded-lg" dir="ltr">
-								<?php echo esc_html( ( $prices['unofficial_percent'] > 0 ? '+' : '' ) . $prices['unofficial_percent'] ); ?>%
-							</span>
+						<div class="bg-white p-3.5 rounded-xl border border-slate-200">
+							<span class="text-xs text-slate-500 block">با اعمال ۱۰ درصد مالیات</span>
+							<strong class="text-lg font-extrabold text-slate-900">
+								<?php echo esc_html( number_format_i18n( $prices['unofficial_price'] ) . ' ' . $prices['unit'] ); ?>
+							</strong>
 						</div>
 					</div>
 				<?php endif; ?>

@@ -11,8 +11,12 @@ get_header();
 			<h1 class="text-2xl font-extrabold text-slate-900">تماس با تأمین الکتریک البرز</h1>
 			<ul class="space-y-3.5 text-sm text-slate-700 pt-2">
 				<li><strong>مدیریت:</strong> میلاد صفاری</li>
-				<li><strong>تلفن تماس دفتر:</strong> <a href="tel:02133113024" class="text-brand-700 font-bold hover:underline" dir="ltr">021-33113024</a></li>
-				<li><strong>شماره همراه / واتساپ:</strong> <a href="tel:09126095968" class="text-brand-700 font-bold hover:underline" dir="ltr">09126095968</a></li>
+				<li><strong>تلفن تماس دفتر:</strong>
+					<a href="tel:02133113024" class="text-brand-700 font-bold hover:underline" dir="ltr">021-33113024</a> |
+					<a href="tel:02133113027" class="text-brand-700 font-bold hover:underline" dir="ltr">021-33113027</a> |
+					<a href="tel:02182803552" class="text-brand-700 font-bold hover:underline" dir="ltr">021-82803552 (داخلی ۱)</a>
+				</li>
+				<li><strong>واتساپ و بله (همراه):</strong> <a href="tel:09107033357" class="text-brand-700 font-bold hover:underline" dir="ltr">09107033357</a></li>
 				<li><strong>ایمیل فروش:</strong> <a href="mailto:asanbargh369@gmail.com" class="text-brand-700 hover:underline">asanbargh369@gmail.com</a></li>
 				<li><strong>آدرس دفتر و فروشگاه:</strong> تهران، لاله‌زار شمالی، چهارراه تقوی، کوچه مهنا، نبش بن‌بست اول، پلاک ۲</li>
 				<li><strong>شماره ثبت:</strong> ۵۹۱۲۴۷</li>

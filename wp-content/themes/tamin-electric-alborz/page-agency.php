@@ -24,8 +24,8 @@ $img_uri = get_template_directory_uri() . '/assets/images/';
 				شرکت <strong>تأمین الکتریک البرز</strong> (شماره ثبت: <strong>۵۹۱۲۴۷</strong>) به مدیریت <strong>جناب آقای میلاد صفاری</strong>، به‌صورت رسمی در پورتال شرکت صنعتی الکتریک خراسان (افشارنژاد) به‌عنوان <strong>عامل فروش رسمی</strong> ثبت و تأیید گردیده است. مشتریان، پیمانکاران و کارفرمایان محترم می‌توانند تمامی اقلام سیم و کابل افشارنژاد را با ضمانت ۱۰۰٪ اصالت، تاییدیه استاندارد ملی و پیش‌فاکتور رسمی از مجموعه ما تهیه نمایند.
 			</p>
 			<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
-				<div class="bg-white p-3 rounded-xl border border-rose-100"><strong>تلفن فروش:</strong> <span dir="ltr">021-33113024</span></div>
-				<div class="bg-white p-3 rounded-xl border border-rose-100"><strong>شماره همراه:</strong> <span dir="ltr">09126095968</span></div>
+				<div class="bg-white p-3 rounded-xl border border-rose-100"><strong>تلفن فروش:</strong> <span dir="ltr">021-33113024 / 021-33113027</span></div>
+				<div class="bg-white p-3 rounded-xl border border-rose-100"><strong>واتساپ و بله:</strong> <span dir="ltr">09107033357</span></div>
 				<div class="bg-white p-3 rounded-xl border border-rose-100"><strong>آدرس:</strong> لاله‌زار شمالی، کوچه مهنا، پلاک ۲</div>
 			</div>
 		</div>

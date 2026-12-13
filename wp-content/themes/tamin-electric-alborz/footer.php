@@ -81,11 +81,15 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 			</div>
 			<div class="flex justify-between gap-3">
 				<span class="text-slate-400">تلفن تماس:</span>
-				<a href="tel:02133113024" class="text-white font-bold hover:text-rose-300 transition" dir="ltr">021-33113024</a>
+				<div class="flex flex-col items-end gap-1" dir="ltr">
+					<a href="tel:02133113024" class="text-white font-bold hover:text-rose-300 transition">021-33113024</a>
+					<a href="tel:02133113027" class="text-white font-bold hover:text-rose-300 transition">021-33113027</a>
+					<a href="tel:02182803552" class="text-white font-bold hover:text-rose-300 transition">021-82803552 (داخلی ۱)</a>
+				</div>
 			</div>
 			<div class="flex justify-between gap-3">
-				<span class="text-slate-400">واحد فروش (همراه):</span>
-				<a href="tel:09126095968" class="text-white font-bold hover:text-rose-300 transition" dir="ltr">09126095968</a>
+				<span class="text-slate-400">واتساپ و بله:</span>
+				<a href="tel:09107033357" class="text-white font-bold hover:text-rose-300 transition" dir="ltr">09107033357</a>
 			</div>
 			<div class="flex justify-between gap-3">
 				<span class="text-slate-400">ایمیل:</span>
@@ -104,16 +108,13 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 			<div>© <?php echo esc_html( date_i18n( 'Y' ) ); ?> تأمین الکتریک البرز — تمامی حقوق محفوظ است.</div>
 			<div class="flex items-center gap-3">
 				<span>تأمین الکتریک البرز در شبکه‌های اجتماعی:</span>
-				<a href="https://wa.me/989126095968" target="_blank" rel="noopener" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="واتساپ">
+				<a href="https://wa.me/989107033357" target="_blank" rel="noopener" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="واتساپ">
 					<img src="<?php echo esc_url( $img_uri . 'icon-whatsapp.svg' ); ?>" alt="واتساپ" class="w-5 h-5 object-contain">
 				</a>
-				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="تلگرام">
+				<a href="https://t.me/+989107033357" target="_blank" rel="noopener" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="تلگرام">
 					<img src="<?php echo esc_url( $img_uri . 'icon-telegram.svg' ); ?>" alt="تلگرام" class="w-5 h-5 object-contain">
 				</a>
-				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="اینستاگرام">
-					<img src="<?php echo esc_url( $img_uri . 'icon-instagram.svg' ); ?>" alt="اینستاگرام" class="w-5 h-5 object-contain">
-				</a>
-				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="بله">
+				<a href="https://ble.ir/09107033357" target="_blank" rel="noopener" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="بله">
 					<img src="<?php echo esc_url( $img_uri . 'icon-bale.svg' ); ?>" alt="بله" class="w-5 h-5 object-contain">
 				</a>
 			</div>

@@ -423,7 +423,7 @@ class TEA_Price_List {
 											<input type="number" step="0.1" name="official_global_percent" value="<?php echo esc_attr( $settings['official_global_percent'] ); ?>" style="width:100px; font-size:15px; font-weight:bold; margin-right:6px;">
 										</label>
 										<label style="background:#f8fafc; padding:10px 14px; border-radius:6px; border:1px solid #cbd5e1;">
-											<strong>فاکتور غیررسمی (%):</strong>
+											<strong>با اعمال ۱۰٪ مالیات (%):</strong>
 											<input type="number" step="0.1" name="unofficial_global_percent" value="<?php echo esc_attr( $settings['unofficial_global_percent'] ); ?>" style="width:100px; font-size:15px; font-weight:bold; margin-right:6px;">
 										</label>
 									</div>
@@ -441,7 +441,7 @@ class TEA_Price_List {
 												<div style="font-weight:700; margin-bottom:6px;"><?php echo esc_html( $cat ); ?></div>
 												<div style="display:flex; gap:10px; align-items:center; font-size:12px;">
 													<label>رسمی: <input type="number" step="0.1" name="off_cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $off_val ); ?>" style="width:72px;"> %</label>
-													<label>غیررسمی: <input type="number" step="0.1" name="unoff_cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $unoff_val ); ?>" style="width:72px;"> %</label>
+													<label>با ۱۰٪ مالیات: <input type="number" step="0.1" name="unoff_cat_percent[<?php echo esc_attr( $cat ); ?>]" value="<?php echo esc_attr( $unoff_val ); ?>" style="width:72px;"> %</label>
 												</div>
 											</div>
 										<?php endforeach; ?>
@@ -510,7 +510,7 @@ class TEA_Price_List {
 							<th>سایز / مقطع</th>
 							<th>قیمت پایه (<?php echo esc_html( $settings['unit'] ); ?>)</th>
 							<th>قیمت فاکتور رسمی (<?php echo esc_html( $settings['unit'] ); ?>)</th>
-							<th>قیمت فاکتور غیررسمی (<?php echo esc_html( $settings['unit'] ); ?>)</th>
+							<th>با اعمال ۱۰ درصد مالیات (<?php echo esc_html( $settings['unit'] ); ?>)</th>
 						</tr>
 					</thead>
 					<tbody>

@@ -23,16 +23,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="hidden sm:inline text-slate-600">|</span>
 			<span class="hidden sm:inline text-slate-400">شماره ثبت: ۵۹۱۲۴۷</span>
 		</div>
-		<div class="flex flex-wrap items-center gap-2.5">
+		<div class="flex flex-wrap items-center gap-2">
 			<a href="tel:02133113024"
-			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-sm px-3 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
-				<svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-3.5 h-3.5 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
 				<span>021-33113024</span>
 			</a>
-			<a href="tel:09126095968"
-			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-sm px-3 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
-				<svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
-				<span>09126095968</span>
+			<a href="tel:02133113027"
+			   class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-3.5 h-3.5 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+				<span>021-33113027</span>
+			</a>
+			<a href="tel:02182803552"
+			   class="hidden xl:inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-3.5 h-3.5 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+				<span>021-82803552 (داخلی ۱)</span>
+			</a>
+			<a href="tel:09107033357"
+			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+				<span>09107033357</span>
 			</a>
 			<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>"
 			   class="hidden md:inline-flex items-center bg-brand-700/80 hover:bg-brand-600 text-white font-semibold px-3 py-1.5 rounded-lg transition">

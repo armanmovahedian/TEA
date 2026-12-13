@@ -64,7 +64,7 @@ $status       = isset( $_GET['proforma_status'] ) ? sanitize_text_field( wp_unsl
 						<label class="block text-xs font-bold text-slate-700 mb-1.5">نوع فاکتور درخواستی *</label>
 						<select name="invoice_type" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-brand-700">
 							<option value="فاکتور رسمی">فاکتور رسمی</option>
-							<option value="فاکتور غیررسمی">فاکتور غیررسمی</option>
+							<option value="با اعمال ۱۰ درصد مالیات">با اعمال ۱۰ درصد مالیات</option>
 						</select>
 					</div>
 				</div>
