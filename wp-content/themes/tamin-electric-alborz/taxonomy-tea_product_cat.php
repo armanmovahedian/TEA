@@ -42,7 +42,7 @@ $terms = get_terms( [
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 			<?php while ( have_posts() ) : the_post();
 				$standard  = get_post_meta( get_the_ID(), '_tea_standard', true );
-				$datasheet = get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
+				$datasheet = class_exists( 'TEA_Products' ) ? TEA_Products::find_datasheet_url( get_the_ID() ) : get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
 				?>
 				<article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
 					<a href="<?php the_permalink(); ?>" class="block h-52 bg-slate-100 overflow-hidden">

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v7';
+	const OPT_SEEDED = 'tea_catalog_seeded_v8';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -258,8 +258,9 @@ class TEA_Catalog_Seeder {
 
 		$specialized = [
 			[
-				'title'       => 'سیم مفتولی (خشک) خراسان افشارنژاد (NYA)',
-				'category'    => 'سیم مفتولی',
+				'title'         => 'سیم مفتولی (خشک) خراسان افشارنژاد (NYA)',
+				'category'      => 'سیم مفتولی',
+				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/wire/solid-copper-wire-2-5-afsharnejad-khorasan-NYA-datasheet.pdf',
 				'excerpt'     => 'سیم تک‌رشته مفتولی کلاس ۱ مناسب تابلوهای توزیع، سیم‌کشی ثابت داخل لوله و مدارهای روشنایی.',
 				'standard'    => 'ISIRI 607-01 / IEC 60227-3 (H07V-U)',
 				'voltage'     => '450/750 ولت',
@@ -271,8 +272,9 @@ class TEA_Catalog_Seeder {
 				'image'       => 'product-sim-afshan.jpg',
 			],
 			[
-				'title'       => 'سیم نیمه‌افشان خراسان افشارنژاد (H07V-R)',
-				'category'    => 'سیم نیمه‌افشان',
+				'title'         => 'سیم نیمه‌افشان خراسان افشارنژاد (H07V-R)',
+				'category'      => 'سیم نیمه‌افشان',
+				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/wire/solid-copper-wire-50-afsharnejad-khorasan-NYA-datasheet.pdf',
 				'excerpt'     => 'سیم با هادی تابیده‌شده کلاس ۲ مناسب انشعابات تابلوهای قدرت و مسیرهای ثابت با آمپراژ بالا.',
 				'standard'    => 'ISIRI 607-02 / H07V-R',
 				'voltage'     => '450/750 ولت',
@@ -297,8 +299,9 @@ class TEA_Catalog_Seeder {
 				'image'       => 'product-cable-zamini.jpg',
 			],
 			[
-				'title'       => 'کابل قدرت زره‌دار (آرموردار) خراسان افشارنژاد (NYRY / NYBY)',
-				'category'    => 'کابل زمینی',
+				'title'         => 'کابل قدرت زره‌دار (آرموردار) خراسان افشارنژاد (NYRY / NYBY)',
+				'category'      => 'کابل زمینی',
+				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/armoured-cable/armoured-cable-3-6-afsharnezhad-datasheet.pdf',
 				'excerpt'     => 'کابل قدرت مسلح به زره فولادی گالوانیزه جهت محافظت در برابر ضربه، فشار خاک و جوندگان.',
 				'standard'    => 'ISIRI 3569-1 / IEC 60502-1',
 				'voltage'     => '0.6/1 کیلوولت',
@@ -323,8 +326,9 @@ class TEA_Catalog_Seeder {
 				'image'       => 'product-cable-afshan.jpg',
 			],
 			[
-				'title'       => 'کابل هالوژن‌فری و ضد حریق خراسان افشارنژاد (LSOH / Fire Resistant)',
-				'category'    => 'کابل تخصصی و ضد حریق',
+				'title'         => 'کابل هالوژن‌فری و ضد حریق خراسان افشارنژاد (LSOH / Fire Resistant)',
+				'category'      => 'کابل تخصصی و ضد حریق',
+				'datasheet_url' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-2-5-khorasan-datasheet.pdf',
 				'excerpt'     => 'کابل کم‌دود و بدون گازهای سمی هالوژن همراه با نوار میکا برای مدارهای اضطراری و اعلام حریق.',
 				'standard'    => 'IEC 60331 / IEC 60332 / IEC 61034',
 				'voltage'     => '450/750 ولت تا 0.6/1 کیلوولت',

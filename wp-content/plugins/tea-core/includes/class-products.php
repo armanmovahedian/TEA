@@ -333,12 +333,26 @@ class TEA_Products {
 			'کابل زمینی'         => 'zamini',
 			'کابل کولری'         => 'cooler',
 			'کابل افشان شیلدار'  => 'shielded',
-			'کابل افشان دو روکشه' => 'cable_afshan', // کابل افشان 1x16..300 در برقسان
+			'کابل افشان دو روکشه' => 'cable_afshan',
 			'کابل مخابراتی هوایی' => 'telecom',
 		];
 		$tk      = $cat_map[ $cat ] ?? 'other';
 		$norm_sz = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*' ], 'x', $size ) ) );
 
-		return $cache[ $tk . '|' . $norm_sz ] ?? '';
+		// لینک‌های مستقیم تاییدشده برای سایزهای شیلدار و کولری
+		$verified_overrides = [
+			'cooler|4x1.5'   => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/cooler-cable/cooler-cable-4-1-5-afsharnezhad-datasheet.pdf',
+			'shielded|2x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-2-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x1'   => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x2.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-2-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|4x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-4-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|5x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-5-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			// Fallback برای 3x0.75 به شیلدار 3x1
+			'shielded|3x0.75'=> 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
+		];
+
+		$lookup_key = $tk . '|' . $norm_sz;
+		return $verified_overrides[ $lookup_key ] ?? ( $cache[ $lookup_key ] ?? '' );
 	}
 }
