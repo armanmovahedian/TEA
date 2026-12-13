@@ -16,19 +16,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 
 <!-- نوار اطلاعات بالای سایت -->
-<div class="bg-slate-900 text-slate-200 text-xs py-2 border-b border-slate-800 no-print">
-	<div class="tea-container flex flex-wrap items-center justify-between gap-2">
-		<div class="flex items-center gap-4">
-			<span>نمایندگی رسمی فروش سیم و کابل خراسان (افشارنژاد)</span>
-			<span class="hidden sm:inline text-slate-500">|</span>
-			<span class="hidden sm:inline">شماره ثبت: ۵۹۱۲۴۷</span>
-		</div>
-		<div class="flex items-center gap-4">
-			<a href="tel:02133113024" class="hover:text-white transition" dir="ltr">021-33113024</a>
+<div class="bg-slate-900 text-slate-200 text-xs py-2.5 border-b border-slate-800 no-print">
+	<div class="tea-container flex flex-wrap items-center justify-between gap-3">
+		<div class="flex items-center gap-3">
+			<span class="font-medium">نمایندگی رسمی فروش سیم و کابل خراسان (افشارنژاد)</span>
 			<span class="hidden sm:inline text-slate-600">|</span>
-			<a href="tel:09126095968" class="hidden sm:inline hover:text-white transition" dir="ltr">09126095968</a>
-			<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>" class="text-rose-300 hover:text-white font-semibold transition">
-				مشاهده لیست قیمت روز
+			<span class="hidden sm:inline text-slate-400">شماره ثبت: ۵۹۱۲۴۷</span>
+		</div>
+		<div class="flex flex-wrap items-center gap-2.5">
+			<a href="tel:02133113024"
+			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-sm px-3 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+				<span>021-33113024</span>
+			</a>
+			<a href="tel:09126095968"
+			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-sm px-3 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
+				<svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+				<span>09126095968</span>
+			</a>
+			<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>"
+			   class="hidden md:inline-flex items-center bg-brand-700/80 hover:bg-brand-600 text-white font-semibold px-3 py-1.5 rounded-lg transition">
+				لیست قیمت روز
 			</a>
 		</div>
 	</div>
