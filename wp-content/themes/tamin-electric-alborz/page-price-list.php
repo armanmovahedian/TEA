@@ -87,10 +87,10 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 							<td class="py-3 px-4 font-bold text-slate-900">
 								<?php if ( ! empty( $row['product_url'] ) ) : ?>
 									<a href="<?php echo esc_url( $row['product_url'] ); ?>" class="text-slate-900 hover:text-brand-700 hover:underline transition">
-										<?php echo esc_html( $row['product_title'] ); ?>
+										<?php echo tea_format_product_title( $row['product_title'] ); ?>
 									</a>
 								<?php else : ?>
-									<?php echo esc_html( $row['product_title'] ); ?>
+									<?php echo tea_format_product_title( $row['product_title'] ); ?>
 								<?php endif; ?>
 							</td>
 							<td class="py-3 px-4 text-xs text-slate-600"><?php echo esc_html( $row['category'] ); ?></td>

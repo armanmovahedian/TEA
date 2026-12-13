@@ -61,7 +61,7 @@ $terms = get_terms( [
 								<span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><?php echo esc_html( $standard ); ?></span>
 							<?php endif; ?>
 							<h2 class="font-bold text-slate-900 text-lg mt-2">
-								<a href="<?php the_permalink(); ?>" class="hover:text-brand-700 transition"><?php the_title(); ?></a>
+								<a href="<?php the_permalink(); ?>" class="hover:text-brand-700 transition"><?php echo tea_format_product_title( get_the_title() ); ?></a>
 							</h2>
 							<p class="text-xs text-slate-600 mt-2 leading-6"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
 						</div>

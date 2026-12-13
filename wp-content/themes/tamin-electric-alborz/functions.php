@@ -105,3 +105,16 @@ function tea_auto_page_templates( $template ) {
 	return $template;
 }
 add_filter( 'template_include', 'tea_auto_page_templates', 99 );
+
+/**
+ * Isolate LTR cable size expressions (e.g. 5 x 1.5, 3 x 25+16) inside RTL Persian product titles
+ * so numbers never flip order in BiDi rendering.
+ */
+function tea_format_product_title( $title ) {
+	$escaped = esc_html( $title );
+	return preg_replace(
+		'/(\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?(?:\+\d+)?)+|\d+(?:\.\d+)?c-\d+v)/iu',
+		'<span dir="ltr" style="unicode-bidi:isolate; display:inline-block;">$1</span>',
+		$escaped
+	);
+}

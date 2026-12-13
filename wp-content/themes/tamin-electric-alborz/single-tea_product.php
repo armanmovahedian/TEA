@@ -28,7 +28,7 @@ while ( have_posts() ) : the_post();
 			<div class="lg:col-span-7 space-y-6">
 				<div>
 					<span class="text-xs font-bold text-brand-700">کاتالوگ فنی سیم و کابل خراسان افشارنژاد</span>
-					<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><?php the_title(); ?></h1>
+					<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><?php echo tea_format_product_title( get_the_title() ); ?></h1>
 				</div>
 
 				<div class="text-sm text-slate-700 leading-8 space-y-3 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:pt-2 [&_ul]:list-disc [&_ul]:pr-5 [&_ul]:space-y-1">
