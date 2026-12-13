@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v4';
+	const OPT_SEEDED = 'tea_catalog_seeded_v5';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -211,6 +211,18 @@ class TEA_Catalog_Seeder {
 				'insulation'  => 'لاستیک سیلیکون مقاوم در برابر حرارت',
 				'extra_specs' => "محدوده دمای کاری : -60 تا +180 درجه سانتی‌گراد\nکاربرد : صنایع فولاد، کوره‌ها و المنت‌ها",
 				'image'       => 'product-cable-fire.jpg',
+			],
+			[
+				'title'       => 'گرانول PVC و عایق کابل خراسان افشارنژاد',
+				'category'    => 'گرانول',
+				'excerpt'     => 'گرانول‌های تخصصی PVC و آمیزه‌های پلیمری با گرید عایق و روکش مخصوص تولید سیم و کابل استاندارد.',
+				'content'     => 'واحد تولید کامپاند و گرانول شرکت صنعتی الکتریک خراسان (افشارنژاد) با فرمولاسیون استاندارد برای تولید عایق (PVC/A, PVC/C, PVC/D) و روکش مقاوم کابل‌های ساختمانی و قدرت (PVC/ST1, PVC/ST5) فعالیت می‌کند.',
+				'standard'    => 'ISIRI 607 / IEC 60227 / IEC 60502',
+				'voltage'     => 'مواد اولیه پلیمری',
+				'conductor'   => '—',
+				'insulation'  => 'کامپاند PVC عایقی و روکشی',
+				'extra_specs' => "کاربرد : اکستروژن عایق و روکش سیم و کابل\nمقاومت حرارتی : تا 70 و 90 درجه سانتی‌گراد",
+				'image'       => 'product-sim-afshan.jpg',
 			],
 		];
 
