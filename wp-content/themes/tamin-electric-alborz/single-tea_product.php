@@ -31,7 +31,7 @@ while ( have_posts() ) : the_post();
 					<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><?php the_title(); ?></h1>
 				</div>
 
-				<div class="text-sm text-slate-700 leading-8 prose max-w-none">
+				<div class="text-sm text-slate-700 leading-8 space-y-3 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:pt-2 [&_ul]:list-disc [&_ul]:pr-5 [&_ul]:space-y-1">
 					<?php the_content(); ?>
 				</div>
 

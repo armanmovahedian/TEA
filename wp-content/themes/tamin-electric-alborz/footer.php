@@ -36,9 +36,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div>
 			<h4 class="text-white font-bold mb-4 text-sm">ارتباط با فروش</h4>
 			<ul class="space-y-2.5 text-sm text-slate-400">
+				<li>تلفن: <a href="tel:02133113024" class="text-slate-200 hover:text-white" dir="ltr">021-33113024</a></li>
+				<li>همراه: <a href="tel:09126095968" class="text-slate-200 hover:text-white" dir="ltr">09126095968</a></li>
 				<li>ایمیل: <a href="mailto:asanbargh369@gmail.com" class="text-slate-200 hover:text-white">asanbargh369@gmail.com</a></li>
+				<li>آدرس: تهران، لاله‌زار شمالی، چهارراه تقوی، کوچه مهنا، نبش بن‌بست اول، پلاک ۲</li>
 				<li>ارسال لیست خرید: <a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>" class="text-rose-300 hover:text-white underline">فرم آنلاین پیش‌فاکتور</a></li>
-				<li>ساعات پاسخگویی: شنبه تا چهارشنبه ۹ تا ۱۷ | پنج‌شنبه ۹ تا ۱۳</li>
 			</ul>
 		</div>
 	</div>

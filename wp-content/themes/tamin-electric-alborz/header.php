@@ -24,7 +24,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="hidden sm:inline">شماره ثبت: ۵۹۱۲۴۷</span>
 		</div>
 		<div class="flex items-center gap-4">
-			<a href="mailto:asanbargh369@gmail.com" class="hover:text-white transition">asanbargh369@gmail.com</a>
+			<a href="tel:02133113024" class="hover:text-white transition" dir="ltr">021-33113024</a>
+			<span class="hidden sm:inline text-slate-600">|</span>
+			<a href="tel:09126095968" class="hidden sm:inline hover:text-white transition" dir="ltr">09126095968</a>
 			<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>" class="text-rose-300 hover:text-white font-semibold transition">
 				مشاهده لیست قیمت روز
 			</a>

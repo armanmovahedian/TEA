@@ -96,8 +96,18 @@ $active_cat = isset( $_GET['cat_filter'] ) ? sanitize_text_field( wp_unslash( $_
 							<td class="py-3 px-4 text-xs text-slate-600"><?php echo esc_html( $row['category'] ); ?></td>
 							<td class="py-3 px-4 font-bold text-slate-900" dir="ltr" style="text-align:right;"><?php echo esc_html( $row['size'] ); ?></td>
 							<td class="py-3 px-4 text-slate-500"><?php echo esc_html( number_format_i18n( $row['base_price'] ) ); ?></td>
-							<td class="py-3 px-4 font-extrabold text-brand-700 text-base bg-rose-50/30"><?php echo esc_html( number_format_i18n( $row['official_price'] ) ); ?></td>
-							<td class="py-3 px-4 font-extrabold text-slate-900 text-base"><?php echo esc_html( number_format_i18n( $row['unofficial_price'] ) ); ?></td>
+							<td class="py-3 px-4 font-extrabold text-brand-700 text-base bg-rose-50/30">
+								<?php echo esc_html( number_format_i18n( $row['official_price'] ) ); ?>
+								<span class="inline-block text-[11px] font-bold bg-rose-100 text-brand-800 px-1.5 py-0.5 rounded mr-1" dir="ltr">
+									<?php echo esc_html( ( $row['official_percent'] > 0 ? '+' : '' ) . $row['official_percent'] ); ?>%
+								</span>
+							</td>
+							<td class="py-3 px-4 font-extrabold text-slate-900 text-base">
+								<?php echo esc_html( number_format_i18n( $row['unofficial_price'] ) ); ?>
+								<span class="inline-block text-[11px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded mr-1" dir="ltr">
+									<?php echo esc_html( ( $row['unofficial_percent'] > 0 ? '+' : '' ) . $row['unofficial_percent'] ); ?>%
+								</span>
+							</td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
