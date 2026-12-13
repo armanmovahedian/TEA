@@ -19,13 +19,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- نوار اطلاعات بالای سایت -->
 <div class="bg-slate-900 text-slate-200 text-xs py-2.5 border-b border-slate-800 no-print">
-	<div class="tea-container flex flex-wrap items-center justify-between gap-3">
-		<div class="flex items-center gap-3">
-			<span class="font-medium">نمایندگی رسمی فروش سیم و کابل خراسان (افشارنژاد)</span>
+	<div class="tea-container flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-3 text-center sm:text-right">
+		<div class="flex items-center justify-center sm:justify-start gap-3">
+			<span class="font-medium text-[11px] sm:text-xs">نمایندگی رسمی فروش سیم و کابل خراسان (افشارنژاد)</span>
 			<span class="hidden sm:inline text-slate-600">|</span>
 			<span class="hidden sm:inline text-slate-400">شماره ثبت: ۵۹۱۲۴۷</span>
 		</div>
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
 			<a href="tel:02133113024"
 			   class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-white/15 transition cursor-pointer" dir="ltr">
 				<svg class="w-3.5 h-3.5 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
@@ -56,15 +56,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- هدر اصلی -->
 <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
-	<div class="tea-container flex items-center justify-between h-20">
+	<div class="tea-container flex items-center justify-between gap-2 h-16 sm:h-20">
 		<!-- لوگو و نام برند -->
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-3 group">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2 sm:gap-3 group min-w-0">
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-tamin.jpg' ); ?>"
 				 alt="تأمین الکتریک البرز"
-				 class="w-12 h-12 rounded-full object-cover border border-slate-200 shadow-sm">
-			<div>
-				<div class="font-extrabold text-base sm:text-lg text-slate-900 group-hover:text-brand-700 transition">تأمین الکتریک البرز</div>
-				<div class="text-xs text-slate-500">نمایندگی سیم و کابل خراسان افشارنژاد</div>
+				 class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-slate-200 shadow-sm shrink-0">
+			<div class="min-w-0">
+				<div class="font-extrabold text-sm sm:text-lg text-slate-900 group-hover:text-brand-700 transition truncate">تأمین الکتریک البرز</div>
+				<div class="text-[10px] sm:text-xs text-slate-500 leading-tight truncate">نمایندگی سیم و کابل خراسان افشارنژاد</div>
 			</div>
 		</a>
 
@@ -80,9 +80,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</nav>
 
 		<!-- دکمه اقدام و منوی موبایل -->
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-2 sm:gap-3 shrink-0">
 			<a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>"
-			   class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">
+			   class="inline-flex items-center justify-center text-center whitespace-nowrap bg-brand-700 hover:bg-brand-800 text-white text-[11px] sm:text-sm font-semibold px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-lg shadow-sm transition">
 				درخواست پیش‌فاکتور
 			</a>
 			<button type="button" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')"

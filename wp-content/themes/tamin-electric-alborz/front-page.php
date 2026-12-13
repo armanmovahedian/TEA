@@ -21,17 +21,17 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			<p class="text-slate-300 text-base sm:text-lg leading-8 max-w-2xl">
 				دسترسی آنی به لیست قیمت روز کارخانه (فاکتور رسمی و غیررسمی)، مشخصات فنی کامل و ثبت آنلاین درخواست پیش‌فاکتور با پشتیبانی تخصصی تیم تأمین الکتریک البرز.
 			</p>
-			<div class="flex flex-wrap gap-3 pt-2">
+			<div class="flex flex-col sm:flex-row sm:flex-wrap items-center sm:items-stretch justify-center lg:justify-start gap-3 pt-2">
 				<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>"
-				   class="bg-brand-700 hover:bg-brand-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+				   class="w-full max-w-[300px] sm:w-auto sm:max-w-none inline-flex items-center justify-center text-center bg-brand-700 hover:bg-brand-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
 					مشاهده لیست قیمت امروز
 				</a>
 				<a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>"
-				   class="bg-white text-slate-900 hover:bg-slate-100 font-bold px-6 py-3.5 rounded-xl transition">
+				   class="w-full max-w-[300px] sm:w-auto sm:max-w-none inline-flex items-center justify-center text-center bg-white text-slate-900 hover:bg-slate-100 font-bold px-6 py-3.5 rounded-xl transition">
 					ثبت درخواست پیش‌فاکتور
 				</a>
 				<a href="<?php echo esc_url( get_post_type_archive_link( 'tea_product' ) ); ?>"
-				   class="border border-slate-600 hover:border-slate-400 text-slate-200 font-medium px-5 py-3.5 rounded-xl transition">
+				   class="w-full max-w-[300px] sm:w-auto sm:max-w-none inline-flex items-center justify-center text-center border border-slate-600 hover:border-slate-400 text-slate-200 font-medium px-5 py-3.5 rounded-xl transition">
 					کاتالوگ محصولات
 				</a>
 			</div>
@@ -47,14 +47,14 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 						بروزرسانی لیست قیمت: <?php echo esc_html( $price_settings['updated_at'] ?? 'امروز' ); ?>
 					</span>
 				</div>
-				<div class="grid grid-cols-2 gap-3 text-center">
-					<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>" class="bg-white text-slate-900 hover:bg-rose-50 p-3 rounded-xl transition">
+				<div class="grid grid-cols-2 gap-3 text-center items-stretch">
+					<a href="<?php echo esc_url( tea_page_url( 'price-list' ) ); ?>" class="bg-white text-slate-900 hover:bg-rose-50 p-2.5 sm:p-3 rounded-xl transition flex flex-col items-center justify-center text-center h-full min-h-[72px] sm:min-h-0">
 						<div class="text-[11px] text-slate-500">نرخ روز کارخانه</div>
-						<div class="font-extrabold text-sm text-brand-700 mt-0.5">لیست قیمت رسمی و غیررسمی</div>
+						<div class="font-extrabold text-xs sm:text-sm text-brand-700 mt-0.5 leading-snug">لیست قیمت رسمی و غیررسمی</div>
 					</a>
-					<a href="#tea-calculator" class="bg-slate-800/90 hover:bg-slate-800 text-white p-3 rounded-xl border border-slate-700 transition">
+					<a href="#tea-calculator" class="bg-slate-800/90 hover:bg-slate-800 text-white p-2.5 sm:p-3 rounded-xl border border-slate-700 transition flex flex-col items-center justify-center text-center h-full min-h-[72px] sm:min-h-0">
 						<div class="text-[11px] text-slate-400">ابزار مهندسی</div>
-						<div class="font-bold text-sm mt-0.5">محاسبه کشش جریان برق</div>
+						<div class="font-bold text-xs sm:text-sm mt-0.5 leading-snug">محاسبه کشش جریان برق</div>
 					</a>
 				</div>
 			</div>
@@ -64,7 +64,7 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 
 <!-- ۲. ۴ کارت آمار کلیدی + سکشن معرفی شرکت -->
 <section class="tea-container py-14 space-y-10">
-	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+	<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
 		<?php
 		$stats = [
 			[ 'title' => '۶۰ سال', 'sub' => 'قدمت و پیشگامی تولید', 'icon' => '📅' ],
@@ -73,12 +73,12 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			[ 'title' => '+۱۰۰ نمایندگی', 'sub' => 'شبکه فروش در کل ایران', 'icon' => '📍' ],
 		];
 		foreach ( $stats as $st ) : ?>
-			<div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
-				<div>
-					<div class="font-extrabold text-xl text-slate-900"><?php echo esc_html( $st['title'] ); ?></div>
-					<div class="text-xs text-slate-500 mt-1"><?php echo esc_html( $st['sub'] ); ?></div>
+			<div class="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between gap-2 sm:gap-4">
+				<div class="min-w-0">
+					<div class="font-extrabold text-sm sm:text-xl text-slate-900 leading-tight"><?php echo esc_html( $st['title'] ); ?></div>
+					<div class="text-[10px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight"><?php echo esc_html( $st['sub'] ); ?></div>
 				</div>
-				<div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-lg border border-brand-100">
+				<div class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 rounded-lg sm:rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-sm sm:text-lg border border-brand-100">
 					<?php echo esc_html( $st['icon'] ); ?>
 				</div>
 			</div>
@@ -108,9 +108,9 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			<p class="text-sm text-slate-600 leading-8">
 				شرکت صنعتی الکتریک خراسان (افشارنژاد) در سال ۱۳۴۵ در مشهد تأسیس شد و از نخستین دریافت‌کنندگان نشان استاندارد ملی ایران (INSO / ISIRI) و استانداردهای بین‌المللی VDE، IEC و BS است. مجموعه <strong>تأمین الکتریک البرز</strong> (شماره ثبت: ۵۹۱۲۴۷) به‌عنوان نماینده فروش رسمی این برند، عرضه مستقیم و بدون واسطه محصولات را با ضمانت اصالت و پیش‌فاکتور رسمی بر عهده دارد.
 			</p>
-			<div class="pt-1">
+			<div class="pt-1 flex justify-center lg:justify-start">
 				<a href="<?php echo esc_url( tea_page_url( 'about' ) ); ?>"
-				   class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-6 py-3 rounded-xl transition">
+				   class="inline-flex items-center justify-center text-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-6 py-3 rounded-xl transition">
 					تاریخچه و معرفی کامل شرکت ←
 				</a>
 			</div>
@@ -188,9 +188,9 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 				<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">محاسبه کشش جریان، وزن کابل و جدول آمپراژ</h2>
 			</div>
 			<div class="flex flex-wrap gap-2" id="tea-tool-tabs">
-				<button type="button" data-tool-tab="current" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-700 text-white transition">۱. محاسبه کشش جریان برق</button>
-				<button type="button" data-tool-tab="weight" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۲. محاسبه وزن هر متر کابل</button>
-				<button type="button" data-tool-tab="ampacity" class="tea-tool-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۳. جدول جریان مجاز</button>
+				<button type="button" data-tool-tab="current" class="tea-tool-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-brand-700 text-white transition">۱. محاسبه کشش جریان برق</button>
+				<button type="button" data-tool-tab="weight" class="tea-tool-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۲. محاسبه وزن هر متر کابل</button>
+				<button type="button" data-tool-tab="ampacity" class="tea-tool-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">۳. جدول جریان مجاز</button>
 			</div>
 		</div>
 
@@ -243,10 +243,10 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 					</div>
 				</div>
 
-				<div class="flex flex-wrap items-center justify-between gap-3">
+				<div class="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-3 text-center sm:text-right">
 					<span class="text-xs text-slate-500">توجه: برای بارهای موتوری سنگین حتماً با کارشناس فنی مشورت کنید.</span>
 					<a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>"
-					   class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+					   class="inline-flex items-center justify-center text-center whitespace-nowrap bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
 						ثبت استعلام همین سایز
 					</a>
 				</div>
@@ -382,15 +382,15 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			<p class="text-xs sm:text-sm text-slate-600 mt-1">محصولات شرکت صنعتی الکتریک خراسان بر اساس الزامات استانداردهای ملی و بین‌المللی کنترل و ارزیابی می‌شوند.</p>
 		</div>
 		<div class="flex flex-wrap gap-2" id="tea-cert-tabs">
-			<button type="button" data-cert-tab="all" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white transition">همه گواهینامه‌ها</button>
-			<button type="button" data-cert-tab="intl" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای بین‌المللی</button>
-			<button type="button" data-cert-tab="lab" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">تاییدیه‌ها و آزمایشگاه</button>
-			<button type="button" data-cert-tab="nat" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای ملی</button>
+			<button type="button" data-cert-tab="all" class="tea-cert-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-brand-700 text-white transition">همه گواهینامه‌ها</button>
+			<button type="button" data-cert-tab="intl" class="tea-cert-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای بین‌المللی</button>
+			<button type="button" data-cert-tab="lab" class="tea-cert-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">تاییدیه‌ها و آزمایشگاه</button>
+			<button type="button" data-cert-tab="nat" class="tea-cert-tab inline-flex items-center justify-center text-center px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای ملی</button>
 		</div>
 	</div>
 
-	<div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+	<div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200 shadow-sm">
+		<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
 			<?php
 			$certs = [
 				[ 'tab' => 'nat', 'title' => 'نشان استاندارد ملی ایران (INSO)', 'issuer' => 'سازمان ملی استاندارد ایران', 'code' => 'ISIRI 607 / 3569', 'exp' => '1406/02/10', 'img' => 'cert-inso.webp' ],
@@ -401,19 +401,19 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			foreach ( $certs as $c ) :
 				$cert_img_url = $img_uri . $c['img'];
 				?>
-				<div class="tea-cert-card bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-4" data-cert-group="<?php echo esc_attr( $c['tab'] ); ?>">
-					<div class="space-y-3">
-						<div class="h-44 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center p-2">
+				<div class="tea-cert-card bg-slate-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 border border-slate-200 flex flex-col justify-between space-y-2.5 sm:space-y-4" data-cert-group="<?php echo esc_attr( $c['tab'] ); ?>">
+					<div class="space-y-2 sm:space-y-3">
+						<div class="h-24 sm:h-44 rounded-lg sm:rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center p-1.5 sm:p-2">
 							<img src="<?php echo esc_url( $cert_img_url ); ?>" alt="<?php echo esc_attr( $c['title'] ); ?>" class="max-h-full w-auto object-contain">
 						</div>
-						<h3 class="font-bold text-slate-900 text-sm"><?php echo esc_html( $c['title'] ); ?></h3>
+						<h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug"><?php echo esc_html( $c['title'] ); ?></h3>
 					</div>
-					<div class="space-y-2 text-xs text-slate-500 border-t border-slate-200 pt-3">
-						<div class="flex justify-between"><span>مرجع صادرکننده:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['issuer'] ); ?></span></div>
-						<div class="flex justify-between"><span>اعتبار:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['exp'] ); ?></span></div>
+					<div class="space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs text-slate-500 border-t border-slate-200 pt-2 sm:pt-3">
+						<div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2"><span>مرجع صادرکننده:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['issuer'] ); ?></span></div>
+						<div class="flex justify-between gap-1"><span>اعتبار:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['exp'] ); ?></span></div>
 						<button type="button"
 								onclick="openCertModal('<?php echo esc_js( $cert_img_url ); ?>', '<?php echo esc_js( $c['title'] ); ?>')"
-								class="w-full text-center mt-2 bg-white hover:bg-brand-700 hover:text-white text-slate-800 border border-slate-300 font-bold py-2 rounded-xl transition">
+								class="w-full inline-flex items-center justify-center text-center mt-1.5 sm:mt-2 bg-white hover:bg-brand-700 hover:text-white text-slate-800 border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 sm:py-2 rounded-lg sm:rounded-xl transition">
 							مشاهده گواهینامه
 						</button>
 					</div>
@@ -465,7 +465,7 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 				<p class="text-xs sm:text-sm text-slate-600">کارشناسان فروش تأمین الکتریک البرز آماده ارائه مشاوره تخصصی و صدور پیش‌فاکتور متناسب با نیاز پروژه شما هستند.</p>
 			</div>
 			<a href="<?php echo esc_url( tea_page_url( 'proforma' ) ); ?>"
-			   class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap shadow-md transition">
+			   class="inline-flex items-center justify-center text-center bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap shadow-md transition">
 				مشاوره و استعلام قیمت
 			</a>
 		</div>
@@ -527,13 +527,13 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 $recent_posts = new WP_Query( [ 'post_type' => 'post', 'posts_per_page' => 4 ] );
 if ( $recent_posts->have_posts() ) : ?>
 <section class="tea-container pb-14">
-	<div class="flex items-end justify-between mb-6">
+	<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6">
 		<div>
 			<span class="text-xs font-bold text-brand-700">بلاگ</span>
 			<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">مجله و راهنمای تخصصی سیم و کابل</h2>
 		</div>
 		<a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/blog/' ) ); ?>"
-		   class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+		   class="inline-flex items-center justify-center text-center whitespace-nowrap shrink-0 self-start sm:self-auto bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
 			مشاهده همه مطالب
 		</a>
 	</div>
