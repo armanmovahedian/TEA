@@ -500,14 +500,14 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			[ 'name' => 'افق کوروش', 'file' => 'ofoghkourosh.png', 'abbr' => 'افق کوروش' ],
 			[ 'name' => 'نیروی هوافضای سپاه', 'file' => 'irgc_aero.png', 'abbr' => 'هوافضا' ],
 			[ 'name' => 'نیروی زمینی ارتش', 'file' => 'nezaja.png', 'abbr' => 'نزاجا' ],
-			[ 'name' => 'سازمان منطقه آزاد کیش', 'file' => '', 'abbr' => 'کیش' ],
+			[ 'name' => 'سازمان منطقه آزاد کیش', 'file' => 'kish.jpg', 'abbr' => 'کیش' ],
 		];
 		?>
 		<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5">
 			<?php foreach ( $partners as $pt ) : ?>
 				<div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-700 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center transition shadow-sm min-h-[112px]">
 					<?php if ( ! empty( $pt['file'] ) && file_exists( get_template_directory() . '/assets/images/partners/' . $pt['file'] ) ) : ?>
-						<img src="<?php echo esc_url( $img_uri . 'partners/' . $pt['file'] ); ?>"
+						<img src="<?php echo esc_url( $img_uri . 'partners/' . $pt['file'] . '?v=' . filemtime( get_template_directory() . '/assets/images/partners/' . $pt['file'] ) ); ?>"
 							 alt="<?php echo esc_attr( $pt['name'] ); ?>"
 							 class="h-11 w-auto max-w-[95px] object-contain <?php echo ! empty( $pt['dark_bg'] ) ? 'bg-slate-900 rounded-lg px-2 py-1' : ''; ?>">
 					<?php else : ?>
