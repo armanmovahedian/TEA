@@ -55,16 +55,42 @@ while ( have_posts() ) : the_post();
 				<?php if ( ! empty( $all_specs ) ) : ?>
 					<div>
 						<div class="flex items-center justify-between mb-3">
-							<h2 class="text-base font-bold text-slate-900">جدول مشخصات فنی و مهندسی (Datasheet)</h2>
-							<span class="text-[11px] text-slate-500">مطابق استاندارد IEC 60228 / ISIRI</span>
+							<h2 class="text-base font-bold text-slate-900">برگه مشخصات فنی و مهندسی (Technical Specification)</h2>
+							<span class="text-[11px] text-slate-500">Khorasan Electric Ind. Co.</span>
 						</div>
-						<div class="border border-slate-200 rounded-xl overflow-hidden">
-							<table class="w-full text-sm">
+						<div class="border-2 border-slate-800 rounded-xl overflow-hidden bg-white" dir="ltr">
+							<div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+								<span class="font-bold">TECHNICAL SPECIFICATION — Khorasan Electric (Afsharnejad)</span>
+								<span class="text-rose-300 font-semibold"><?php echo esc_html( get_post_meta( get_the_ID(), '_tea_price_size', true ) ?: 'Standard' ); ?></span>
+							</div>
+							<table class="w-full text-xs sm:text-sm text-left">
+								<thead class="bg-slate-100 text-slate-700 border-b border-slate-300">
+									<tr>
+										<th class="py-2 px-3">Parameter / Description</th>
+										<th class="py-2 px-3 text-right" dir="rtl">مشخصه فنی</th>
+									</tr>
+								</thead>
 								<tbody class="divide-y divide-slate-200">
-									<?php foreach ( $all_specs as $label => $val ) : ?>
-										<tr class="odd:bg-slate-50">
-											<th class="py-2.5 px-4 text-right font-semibold text-slate-700 w-2/5"><?php echo esc_html( $label ); ?></th>
-											<td class="py-2.5 px-4 text-slate-900 font-medium"><?php echo esc_html( $val ); ?></td>
+									<?php
+									$spec_rows = [
+										[ 'Brand / Manufacturer', 'Khorasan Electric Ind. Co. (افشارنژاد)' ],
+										[ 'Applicable Standard(s)', get_post_meta( get_the_ID(), '_tea_standard', true ) ?: 'IEC 60227 / ISIRI 607' ],
+										[ 'Conductor Material & Type', get_post_meta( get_the_ID(), '_tea_conductor', true ) ?: 'Plain Annealed Copper' ],
+										[ 'Insulation & Outer Sheath', get_post_meta( get_the_ID(), '_tea_insulation', true ) ?: 'Extruded PVC' ],
+										[ 'Rated Voltage Uo/U', get_post_meta( get_the_ID(), '_tea_voltage', true ) ?: '450/750 V' ],
+										[ 'System Frequency', '50 Hz' ],
+										[ 'Max. Short-Circuit Temperature', '+160 °C (PVC) / +250 °C (XLPE)' ],
+									];
+									foreach ( $spec_rows as $sr ) : ?>
+										<tr class="odd:bg-slate-50/70">
+											<th class="py-2 px-3 font-semibold text-slate-700 w-2/5 border-r border-slate-200"><?php echo esc_html( $sr[0] ); ?></th>
+											<td class="py-2 px-3 text-slate-900 text-right" dir="rtl"><?php echo esc_html( $sr[1] ); ?></td>
+										</tr>
+									<?php endforeach; ?>
+									<?php foreach ( $eng_data as $label => $val ) : ?>
+										<tr class="odd:bg-slate-50/70">
+											<th class="py-2 px-3 font-semibold text-slate-700 w-2/5 border-r border-slate-200 text-right" dir="rtl"><?php echo esc_html( $label ); ?></th>
+											<td class="py-2 px-3 text-slate-900 font-bold text-right" dir="ltr"><?php echo esc_html( $val ); ?></td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>

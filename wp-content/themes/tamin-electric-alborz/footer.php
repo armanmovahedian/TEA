@@ -27,21 +27,39 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 				تامین‌کننده تخصصی انواع سیم و کابل برق، کابل‌های افشان، زمینی، شیلدار، ضدحریق و مخابراتی برند معتبر افشارنژاد خراسان با ضمانت اصالت کالا و صدور پیش‌فاکتور رسمی.
 			</p>
 
-			<!-- دکمه‌های مسیریابی نشان، بلد و گوگل مپ -->
+			<!-- دکمه‌های مسیریابی نشان، بلد و گوگل مپ با لوگوهای اصلی -->
 			<div class="grid grid-cols-3 gap-2.5 pt-1">
 				<a href="<?php echo esc_url( $neshan_url ); ?>" target="_blank" rel="noopener"
-				   class="bg-white hover:bg-rose-50 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
+					<!-- لوگوی نشان -->
+					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+						<rect width="48" height="48" rx="12" fill="#1D63ED"/>
+						<path d="M24 10C17.925 10 13 14.925 13 21C13 29.25 24 38 24 38C24 38 35 29.25 35 21C35 14.925 30.075 10 24 10Z" fill="#FFFFFF"/>
+						<circle cx="24" cy="21" r="4.5" fill="#1D63ED"/>
+					</svg>
 					<span class="text-[11px] font-bold">مسیریابی با نشان</span>
 				</a>
 				<a href="<?php echo esc_url( $balad_url ); ?>" target="_blank" rel="noopener"
-				   class="bg-white hover:bg-rose-50 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<svg class="w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
+				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
+					<!-- لوگوی بلد -->
+					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+						<rect width="48" height="48" rx="12" fill="#2A2B72"/>
+						<path d="M12 16L20 12L28 16L36 12V32L28 36L20 32L12 36V16Z" fill="#3B82F6" fill-opacity="0.35"/>
+						<path d="M24 13C19.58 13 16 16.58 16 21C16 27 24 35 24 35C24 35 32 27 32 21C32 16.58 28.42 13 24 13Z" fill="#22D3EE"/>
+						<circle cx="24" cy="21" r="3.5" fill="#2A2B72"/>
+					</svg>
 					<span class="text-[11px] font-bold">مسیریابی با بلد</span>
 				</a>
 				<a href="<?php echo esc_url( $gmaps_url ); ?>" target="_blank" rel="noopener"
-				   class="bg-white hover:bg-rose-50 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
+					<!-- لوگوی گوگل مپ -->
+					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+						<path d="M24 6C16.82 6 11 11.82 11 19C11 28.75 24 42 24 42C24 42 37 28.75 37 19C37 11.82 31.18 6 24 6Z" fill="#EA4335"/>
+						<path d="M24 6C16.82 6 11 11.82 11 19C11 22.1 12.1 25.4 13.8 28.5L24 19V6Z" fill="#4285F4"/>
+						<path d="M13.8 28.5C17.2 34.8 24 42 24 42L29.5 24.5L13.8 28.5Z" fill="#34A853"/>
+						<path d="M24 19L37 19C37 23.1 34.4 27.9 31.3 32.1L24 19Z" fill="#FBBC04"/>
+						<circle cx="24" cy="19" r="5.5" fill="#FFFFFF"/>
+					</svg>
 					<span class="text-[11px] font-bold">گوگل مپ</span>
 				</a>
 			</div>
