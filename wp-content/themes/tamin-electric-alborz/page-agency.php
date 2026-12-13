@@ -51,10 +51,10 @@ $img_uri = get_template_directory_uri() . '/assets/images/';
 				<h3 class="text-base font-bold text-slate-900 mb-3">۳. گواهینامه‌ها و استانداردهای کیفیت کارخانه افشارنژاد</h3>
 				<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
 					<?php foreach ( [
-						[ 'img' => 'cert-inso.jpg', 'title' => 'نشان استاندارد ملی ایران' ],
-						[ 'img' => 'cert-naci.jpg', 'title' => 'تایید صلاحیت آزمایشگاه NACI' ],
-						[ 'img' => 'cert-mtic.jpg', 'title' => 'ISO 9001:2015 MTIC' ],
-						[ 'img' => 'cert-tech.jpg', 'title' => 'گواهینامه فنی محصول' ],
+						[ 'img' => 'cert-inso.webp', 'title' => 'نشان استاندارد ملی ایران' ],
+						[ 'img' => 'cert-naci.webp', 'title' => 'تایید صلاحیت آزمایشگاه NACI' ],
+						[ 'img' => 'cert-mtic.webp', 'title' => 'ISO 9001:2015 MTIC' ],
+						[ 'img' => 'cert-tech.webp', 'title' => 'گواهینامه فنی محصول' ],
 					] as $cert ) : ?>
 						<div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-center space-y-2">
 							<img src="<?php echo esc_url( $img_uri . $cert['img'] ); ?>" alt="<?php echo esc_attr( $cert['title'] ); ?>" class="w-full h-40 object-contain bg-white rounded-lg p-1 border border-slate-100">

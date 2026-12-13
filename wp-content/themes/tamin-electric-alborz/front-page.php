@@ -263,10 +263,10 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 			<?php
 			$certs = [
-				[ 'tab' => 'nat', 'title' => 'نشان استاندارد ملی ایران (INSO)', 'issuer' => 'سازمان ملی استاندارد ایران', 'code' => 'ISIRI 607 / 3569', 'exp' => '1406/02/10', 'img' => 'cert-inso.jpg' ],
-				[ 'tab' => 'lab', 'title' => 'تایید صلاحیت آزمایشگاه (NACI)', 'issuer' => 'مرکز ملی تایید صلاحیت ایران', 'code' => 'ISO/IEC 17025 (NACI/Lab/800)', 'exp' => '1406/02/10', 'img' => 'cert-naci.jpg' ],
-				[ 'tab' => 'intl', 'title' => 'گواهینامه سیستم مدیریت کیفیت (MTIC)', 'issuer' => 'MTIC InterCert', 'code' => 'DIN EN ISO 9001:2015', 'exp' => '1406/02/10', 'img' => 'cert-mtic.jpg' ],
-				[ 'tab' => 'nat', 'title' => 'گواهینامه فنی محصول', 'issuer' => 'سازمان ملی استاندارد و مرکز تحقیقات', 'code' => 'استاندارد کابل‌های مقاوم و ساختمانی', 'exp' => '1406/02/10', 'img' => 'cert-tech.jpg' ],
+				[ 'tab' => 'nat', 'title' => 'نشان استاندارد ملی ایران (INSO)', 'issuer' => 'سازمان ملی استاندارد ایران', 'code' => 'ISIRI 607 / 3569', 'exp' => '1406/02/10', 'img' => 'cert-inso.webp' ],
+				[ 'tab' => 'lab', 'title' => 'تایید صلاحیت آزمایشگاه (NACI)', 'issuer' => 'مرکز ملی تایید صلاحیت ایران', 'code' => 'ISO/IEC 17025 (NACI/Lab/800)', 'exp' => '1406/02/10', 'img' => 'cert-naci.webp' ],
+				[ 'tab' => 'intl', 'title' => 'گواهینامه سیستم مدیریت کیفیت (MTIC)', 'issuer' => 'MTIC InterCert', 'code' => 'DIN EN ISO 9001:2015', 'exp' => '1406/02/10', 'img' => 'cert-mtic.webp' ],
+				[ 'tab' => 'nat', 'title' => 'گواهینامه فنی محصول', 'issuer' => 'سازمان ملی استاندارد و مرکز تحقیقات', 'code' => 'استاندارد کابل‌های مقاوم و ساختمانی', 'exp' => '1406/02/10', 'img' => 'cert-tech.webp' ],
 			];
 			foreach ( $certs as $c ) :
 				$cert_img_url = $img_uri . $c['img'];
@@ -309,27 +309,27 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 <!-- ۶. سکشن کال‌تو‌اکشن (CTA) و شبکه‌های اجتماعی -->
 <section class="tea-container pb-14">
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-		<!-- شبکه‌های اجتماعی با آیکون‌های SVG استاندارد -->
+		<!-- شبکه‌های اجتماعی با فایل‌های رسمی آیکون -->
 		<div class="lg:col-span-4 grid grid-cols-4 gap-3">
 			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
-			   class="bg-sky-50/80 hover:bg-sky-600 border border-sky-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition group">
-				<svg class="w-7 h-7 text-sky-500 group-hover:text-white transition" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.67-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.65-1.88 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.01.07-.01.18-.02.27z"/></svg>
-				<span class="text-xs font-bold text-slate-800 group-hover:text-white">تلگرام</span>
+			   class="bg-sky-50/80 hover:bg-sky-100 border border-sky-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
+				<img src="<?php echo esc_url( $img_uri . 'icon-telegram.svg' ); ?>" alt="تلگرام" class="w-9 h-9 object-contain">
+				<span class="text-xs font-bold text-slate-800">تلگرام</span>
 			</a>
 			<a href="https://wa.me/989126095968" target="_blank" rel="noopener"
-			   class="bg-emerald-50/80 hover:bg-emerald-600 border border-emerald-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition group">
-				<svg class="w-7 h-7 text-emerald-500 group-hover:text-white transition" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.45-.14-1.02-.34-1.75-.66-3.08-1.33-5.09-4.44-5.24-4.65-.15-.21-1.25-1.66-1.25-3.17 0-1.51.79-2.25 1.07-2.56.28-.31.61-.39.81-.39h.59c.19 0 .45-.07.7.53.26.62.88 2.14.96 2.3.08.16.13.34.03.55-.1.21-.15.34-.31.52-.15.18-.32.41-.46.55-.15.15-.31.32-.13.63.18.31.81 1.34 1.74 2.17 1.2 1.07 2.21 1.4 2.52 1.56.31.16.49.13.67-.08.18-.21.77-.9.98-1.21.21-.31.41-.26.69-.16.28.1 1.8.85 2.11 1 .31.16.51.23.59.36.08.13.08.76-.17 1.46z"/></svg>
-				<span class="text-xs font-bold text-slate-800 group-hover:text-white">واتساپ</span>
+			   class="bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
+				<img src="<?php echo esc_url( $img_uri . 'icon-whatsapp.svg' ); ?>" alt="واتساپ" class="w-9 h-9 object-contain">
+				<span class="text-xs font-bold text-slate-800">واتساپ</span>
 			</a>
 			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
-			   class="bg-rose-50/80 hover:bg-pink-600 border border-rose-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition group">
-				<svg class="w-7 h-7 text-pink-600 group-hover:text-white transition" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-				<span class="text-xs font-bold text-slate-800 group-hover:text-white">اینستاگرام</span>
+			   class="bg-rose-50/80 hover:bg-rose-100 border border-rose-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
+				<img src="<?php echo esc_url( $img_uri . 'icon-instagram.svg' ); ?>" alt="اینستاگرام" class="w-9 h-9 object-contain">
+				<span class="text-xs font-bold text-slate-800">اینستاگرام</span>
 			</a>
 			<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>"
-			   class="bg-teal-50/80 hover:bg-teal-600 border border-teal-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition group">
-				<svg class="w-7 h-7 text-teal-600 group-hover:text-white transition" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.04.61 3.94 1.66 5.52L2.5 21.5l4.14-1.08A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm-1.1 14.2l-3.6-3.6 1.4-1.4 2.2 2.2 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>
-				<span class="text-xs font-bold text-slate-800 group-hover:text-white">بله</span>
+			   class="bg-teal-50/80 hover:bg-teal-100 border border-teal-100 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center transition">
+				<img src="<?php echo esc_url( $img_uri . 'icon-bale.svg' ); ?>" alt="بله" class="w-9 h-9 object-contain">
+				<span class="text-xs font-bold text-slate-800">بله</span>
 			</a>
 		</div>
 

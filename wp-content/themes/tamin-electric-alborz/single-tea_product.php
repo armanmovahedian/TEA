@@ -5,7 +5,7 @@
 get_header();
 
 while ( have_posts() ) : the_post();
-	$datasheet = get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
+	$datasheet = class_exists( 'TEA_Products' ) ? TEA_Products::find_datasheet_url( get_the_ID() ) : get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
 	$specs     = class_exists( 'TEA_Products' ) ? TEA_Products::get_parsed_specs( get_the_ID() ) : [];
 	$eng_data  = class_exists( 'TEA_Products' ) ? TEA_Products::get_engineering_datasheet( get_the_ID() ) : [];
 	$all_specs = array_merge( $specs, $eng_data );
@@ -115,7 +115,7 @@ while ( have_posts() ) : the_post();
 					<?php if ( $datasheet ) : ?>
 						<a href="<?php echo esc_url( $datasheet ); ?>" target="_blank" rel="noopener"
 						   class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">
-							دانلود فایل دیتاشیت کارخانه (PDF)
+							دانلود دیتاشیت (PDF)
 						</a>
 					<?php else : ?>
 						<button type="button" onclick="window.print()"

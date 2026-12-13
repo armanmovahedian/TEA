@@ -261,4 +261,84 @@ class TEA_Products {
 
 		return $datasheet;
 	}
+
+	/**
+	 * Live fallback lookup for exact Barghsan PDF datasheet URL by product category & size.
+	 */
+	public static function find_datasheet_url( $post_id ) {
+		$saved = get_post_meta( $post_id, '_tea_datasheet_url', true );
+		if ( ! empty( $saved ) ) {
+			return $saved;
+		}
+
+		$cat  = get_post_meta( $post_id, '_tea_price_cat', true );
+		$size = get_post_meta( $post_id, '_tea_price_size', true );
+		if ( ! $cat || ! $size ) {
+			return '';
+		}
+
+		static $cache = null;
+		if ( null === $cache ) {
+			$cache = [];
+			$file  = TEA_CORE_PATH . 'data/barghsan-afsharnejad-specs.json';
+			if ( file_exists( $file ) ) {
+				$rows = json_decode( file_get_contents( $file ), true );
+				if ( is_array( $rows ) ) {
+					foreach ( $rows as $row ) {
+						$title = $row['title'] ?? '';
+						$pdf   = $row['datasheet_pdf'] ?? '';
+						$specs = $row['specs'] ?? [];
+						if ( ! $title || ! $pdf ) {
+							continue;
+						}
+						$ns = '';
+						if ( ! empty( $specs['سطح مقطع mm2'] ) ) {
+							$ns = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*', 'در' ], 'x', $specs['سطح مقطع mm2'] ) ) );
+						} elseif ( preg_match( '/(\d+(?:\.\d+)?)\s*(?:در|\*|x|×)\s*(\d+(?:\.\d+)?(?:\+\d+)?)/iu', $title, $m ) ) {
+							$ns = $m[1] . 'x' . $m[2];
+						} elseif ( preg_match( '/(\d+)\s*زوج/iu', $title, $m ) ) {
+							$ns = $m[1] . 'x2x0.6';
+						} elseif ( preg_match( '/نمره\s*(\d+(?:\.\d+)?)/iu', $title, $m ) ) {
+							$ns = $m[1];
+						} elseif ( false !== mb_strpos( $title, 'کواکسیال' ) ) {
+							$ns = '4.5c-2v';
+						}
+
+						$tk = 'other';
+						if ( false !== mb_strpos( $title, 'شیلد' ) ) {
+							$tk = 'shielded';
+						} elseif ( false !== mb_strpos( $title, 'زمینی' ) ) {
+							$tk = 'zamini';
+						} elseif ( false !== mb_strpos( $title, 'کولری' ) ) {
+							$tk = 'cooler';
+						} elseif ( false !== mb_strpos( $title, 'مخابراتی' ) || false !== mb_strpos( $title, 'تلفن' ) || false !== mb_strpos( $title, 'کواکسیال' ) ) {
+							$tk = 'telecom';
+						} elseif ( false !== mb_strpos( $title, 'کابل' ) && false !== mb_strpos( $title, 'افشان' ) ) {
+							$tk = 'cable_afshan';
+						} elseif ( false !== mb_strpos( $title, 'سیم' ) && false !== mb_strpos( $title, 'افشان' ) ) {
+							$tk = 'sim_afshan';
+						}
+
+						if ( $ns ) {
+							$cache[ $tk . '|' . $ns ] = $pdf;
+						}
+					}
+				}
+			}
+		}
+
+		$cat_map = [
+			'سیم افشان'          => 'sim_afshan',
+			'کابل افشان'         => 'cable_afshan',
+			'کابل زمینی'         => 'zamini',
+			'کابل کولری'         => 'cooler',
+			'کابل افشان شیلدار'  => 'shielded',
+			'کابل افشان دو روکشه' => 'cable_afshan', // کابل افشان 1x16..300 در برقسان
+			'کابل مخابراتی هوایی' => 'telecom',
+		];
+		$tk      = $cat_map[ $cat ] ?? 'other';
+		$norm_sz = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*' ], 'x', $size ) ) );
+
+		return $cache[ $tk . '|' . $norm_sz ] ?? '';
+	}
 }

@@ -27,39 +27,22 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 				تامین‌کننده تخصصی انواع سیم و کابل برق، کابل‌های افشان، زمینی، شیلدار، ضدحریق و مخابراتی برند معتبر افشارنژاد خراسان با ضمانت اصالت کالا و صدور پیش‌فاکتور رسمی.
 			</p>
 
-			<!-- دکمه‌های مسیریابی نشان، بلد و گوگل مپ با لوگوهای اصلی -->
+			<!-- دکمه‌های مسیریابی نشان، بلد و گوگل مپ با فایل‌های اصلی لوگو -->
+			<?php $img_uri = get_template_directory_uri() . '/assets/images/'; ?>
 			<div class="grid grid-cols-3 gap-2.5 pt-1">
 				<a href="<?php echo esc_url( $neshan_url ); ?>" target="_blank" rel="noopener"
 				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<!-- لوگوی نشان -->
-					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
-						<rect width="48" height="48" rx="12" fill="#1D63ED"/>
-						<path d="M24 10C17.925 10 13 14.925 13 21C13 29.25 24 38 24 38C24 38 35 29.25 35 21C35 14.925 30.075 10 24 10Z" fill="#FFFFFF"/>
-						<circle cx="24" cy="21" r="4.5" fill="#1D63ED"/>
-					</svg>
+					<img src="<?php echo esc_url( $img_uri . 'icon-neshan.ico' ); ?>" alt="نشان" class="w-7 h-7 object-contain">
 					<span class="text-[11px] font-bold">مسیریابی با نشان</span>
 				</a>
 				<a href="<?php echo esc_url( $balad_url ); ?>" target="_blank" rel="noopener"
 				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<!-- لوگوی بلد -->
-					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
-						<rect width="48" height="48" rx="12" fill="#2A2B72"/>
-						<path d="M12 16L20 12L28 16L36 12V32L28 36L20 32L12 36V16Z" fill="#3B82F6" fill-opacity="0.35"/>
-						<path d="M24 13C19.58 13 16 16.58 16 21C16 27 24 35 24 35C24 35 32 27 32 21C32 16.58 28.42 13 24 13Z" fill="#22D3EE"/>
-						<circle cx="24" cy="21" r="3.5" fill="#2A2B72"/>
-					</svg>
+					<img src="<?php echo esc_url( $img_uri . 'icon-balad.svg' ); ?>" alt="بلد" class="w-7 h-7 object-contain">
 					<span class="text-[11px] font-bold">مسیریابی با بلد</span>
 				</a>
 				<a href="<?php echo esc_url( $gmaps_url ); ?>" target="_blank" rel="noopener"
 				   class="bg-white hover:bg-slate-100 text-slate-900 rounded-xl p-2.5 text-center transition shadow-sm flex flex-col items-center gap-1.5">
-					<!-- لوگوی گوگل مپ -->
-					<svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
-						<path d="M24 6C16.82 6 11 11.82 11 19C11 28.75 24 42 24 42C24 42 37 28.75 37 19C37 11.82 31.18 6 24 6Z" fill="#EA4335"/>
-						<path d="M24 6C16.82 6 11 11.82 11 19C11 22.1 12.1 25.4 13.8 28.5L24 19V6Z" fill="#4285F4"/>
-						<path d="M13.8 28.5C17.2 34.8 24 42 24 42L29.5 24.5L13.8 28.5Z" fill="#34A853"/>
-						<path d="M24 19L37 19C37 23.1 34.4 27.9 31.3 32.1L24 19Z" fill="#FBBC04"/>
-						<circle cx="24" cy="19" r="5.5" fill="#FFFFFF"/>
-					</svg>
+					<img src="<?php echo esc_url( $img_uri . 'icon-gmaps.svg' ); ?>" alt="گوگل مپ" class="w-7 h-7 object-contain">
 					<span class="text-[11px] font-bold">گوگل مپ</span>
 				</a>
 			</div>
@@ -121,11 +104,17 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 			<div>© <?php echo esc_html( date_i18n( 'Y' ) ); ?> تأمین الکتریک البرز — تمامی حقوق محفوظ است.</div>
 			<div class="flex items-center gap-3">
 				<span>تأمین الکتریک البرز در شبکه‌های اجتماعی:</span>
-				<a href="https://wa.me/989126095968" target="_blank" rel="noopener" class="bg-white text-emerald-600 p-1.5 rounded-lg hover:scale-105 transition" aria-label="واتساپ">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+				<a href="https://wa.me/989126095968" target="_blank" rel="noopener" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="واتساپ">
+					<img src="<?php echo esc_url( $img_uri . 'icon-whatsapp.svg' ); ?>" alt="واتساپ" class="w-5 h-5 object-contain">
 				</a>
-				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white text-sky-500 p-1.5 rounded-lg hover:scale-105 transition" aria-label="تلگرام">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69z"/></svg>
+				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="تلگرام">
+					<img src="<?php echo esc_url( $img_uri . 'icon-telegram.svg' ); ?>" alt="تلگرام" class="w-5 h-5 object-contain">
+				</a>
+				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="اینستاگرام">
+					<img src="<?php echo esc_url( $img_uri . 'icon-instagram.svg' ); ?>" alt="اینستاگرام" class="w-5 h-5 object-contain">
+				</a>
+				<a href="<?php echo esc_url( tea_page_url( 'contact' ) ); ?>" class="bg-white p-1.5 rounded-lg hover:scale-105 transition" aria-label="بله">
+					<img src="<?php echo esc_url( $img_uri . 'icon-bale.svg' ); ?>" alt="بله" class="w-5 h-5 object-contain">
 				</a>
 			</div>
 		</div>
