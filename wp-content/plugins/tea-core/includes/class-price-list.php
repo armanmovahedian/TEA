@@ -11,13 +11,56 @@ class TEA_Price_List {
 
 	const OPT_BASE_PRICES = 'tea_base_prices';
 	const OPT_SETTINGS    = 'tea_price_settings';
+	const OPT_SYNC_VER    = 'tea_base_prices_sync_v2';
 
 	public static function init() {
+		add_action( 'init', [ __CLASS__, 'maybe_sync_new_items' ], 5 );
 		add_action( 'admin_menu', [ __CLASS__, 'register_admin_menu' ] );
 		add_action( 'admin_post_tea_save_daily_percent', [ __CLASS__, 'handle_save_daily_percent' ] );
 		add_action( 'admin_post_tea_import_csv', [ __CLASS__, 'handle_import_csv' ] );
 		add_action( 'admin_post_tea_reset_default_prices', [ __CLASS__, 'handle_reset_default' ] );
 		add_action( 'admin_post_tea_download_sample_csv', [ __CLASS__, 'handle_download_sample_csv' ] );
+	}
+
+	/**
+	 * Merge newly added factory catalog items (e.g. fire-resistant & network cables) into existing base list once.
+	 */
+	public static function maybe_sync_new_items() {
+		if ( get_option( self::OPT_SYNC_VER ) ) {
+			return;
+		}
+		$json_file = TEA_CORE_PATH . 'data/afsharnejad-base-prices.json';
+		if ( ! file_exists( $json_file ) ) {
+			return;
+		}
+		$bundle   = json_decode( file_get_contents( $json_file ), true );
+		$existing = get_option( self::OPT_BASE_PRICES, [] );
+		if ( ! is_array( $bundle ) ) {
+			return;
+		}
+		if ( empty( $existing ) || ! is_array( $existing ) ) {
+			update_option( self::OPT_BASE_PRICES, $bundle, false );
+			update_option( self::OPT_SYNC_VER, '1', false );
+			return;
+		}
+
+		$seen = [];
+		foreach ( $existing as $item ) {
+			$seen[ ( $item['category'] ?? '' ) . '|' . ( $item['size'] ?? '' ) ] = true;
+		}
+		$added = false;
+		foreach ( $bundle as $item ) {
+			$key = ( $item['category'] ?? '' ) . '|' . ( $item['size'] ?? '' );
+			if ( ! isset( $seen[ $key ] ) ) {
+				$existing[]   = $item;
+				$seen[ $key ] = true;
+				$added        = true;
+			}
+		}
+		if ( $added ) {
+			update_option( self::OPT_BASE_PRICES, $existing, false );
+		}
+		update_option( self::OPT_SYNC_VER, '1', false );
 	}
 
 	/**
@@ -170,6 +213,35 @@ class TEA_Price_List {
 			];
 		}
 		return $rows;
+	}
+
+	/**
+	 * Fast cached lookup of official & unofficial prices for a single product post ID.
+	 */
+	public static function get_product_prices( $post_id ) {
+		$cat  = get_post_meta( $post_id, '_tea_price_cat', true );
+		$size = get_post_meta( $post_id, '_tea_price_size', true );
+		if ( '' === $cat || '' === $size ) {
+			return null;
+		}
+
+		static $price_map = null;
+		static $unit      = null;
+		if ( null === $price_map ) {
+			$settings  = self::get_settings();
+			$unit      = $settings['unit'] ?? 'ریال';
+			$price_map = [];
+			foreach ( self::get_calculated_rows() as $row ) {
+				$price_map[ $row['category'] . '|' . $row['size'] ] = $row;
+			}
+		}
+
+		$row = $price_map[ $cat . '|' . $size ] ?? null;
+		if ( ! $row ) {
+			return null;
+		}
+		$row['unit'] = $unit;
+		return $row;
 	}
 
 	public static function register_admin_menu() {

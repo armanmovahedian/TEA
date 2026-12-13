@@ -43,6 +43,7 @@ $terms = get_terms( [
 			<?php while ( have_posts() ) : the_post();
 				$standard  = get_post_meta( get_the_ID(), '_tea_standard', true );
 				$datasheet = class_exists( 'TEA_Products' ) ? TEA_Products::find_datasheet_url( get_the_ID() ) : get_post_meta( get_the_ID(), '_tea_datasheet_url', true );
+				$prices    = class_exists( 'TEA_Price_List' ) ? TEA_Price_List::get_product_prices( get_the_ID() ) : null;
 				?>
 				<article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
 					<a href="<?php the_permalink(); ?>" class="block h-52 bg-slate-100 overflow-hidden">
@@ -65,6 +66,20 @@ $terms = get_terms( [
 							</h2>
 							<p class="text-xs text-slate-600 mt-2 leading-6"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
 						</div>
+
+						<?php if ( $prices ) : ?>
+							<div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+								<div>
+									<span class="text-[10px] text-slate-500 block">فاکتور رسمی (<?php echo esc_html( $prices['unit'] ); ?>)</span>
+									<strong class="text-brand-700 font-extrabold"><?php echo esc_html( number_format_i18n( $prices['official_price'] ) ); ?></strong>
+								</div>
+								<div>
+									<span class="text-[10px] text-slate-500 block">فاکتور غیررسمی (<?php echo esc_html( $prices['unit'] ); ?>)</span>
+									<strong class="text-slate-900 font-extrabold"><?php echo esc_html( number_format_i18n( $prices['unofficial_price'] ) ); ?></strong>
+								</div>
+							</div>
+						<?php endif; ?>
+
 						<div class="flex items-center justify-between pt-3 border-t border-slate-100">
 							<a href="<?php the_permalink(); ?>" class="text-xs font-bold text-brand-700 hover:underline">مشاهده مشخصات ←</a>
 							<?php if ( $datasheet ) : ?>

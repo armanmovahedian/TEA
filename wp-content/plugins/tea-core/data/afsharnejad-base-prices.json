@@ -145,5 +145,27 @@
   {"category": "کابل افشان دو روکشه", "size": "1 x 150", "base_price": 72350000},
   {"category": "کابل افشان دو روکشه", "size": "1 x 185", "base_price": 88700000},
   {"category": "کابل افشان دو روکشه", "size": "1 x 240", "base_price": 117000000},
-  {"category": "کابل افشان دو روکشه", "size": "1 x 300", "base_price": 147000000}
+  {"category": "کابل افشان دو روکشه", "size": "1 x 300", "base_price": 147000000},
+
+  {"category": "کابل افشان شیلدار اعلام حریق", "size": "2 x 1.5", "base_price": 2930000, "code": "33078", "class": "Class 5", "construction": "CU / XLPE / AL-pet / CWB / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل افشان شیلدار اعلام حریق", "size": "2 x 2.5", "base_price": 4250000, "code": "33051", "class": "Class 5", "construction": "CU / XLPE / AL-pet / CWB / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل افشان شیلدار اعلام حریق", "size": "3 x 1.5", "base_price": 4000000, "code": "33052", "class": "Class 5", "construction": "CU / XLPE / AL-pet / CWB / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل افشان شیلدار اعلام حریق", "size": "3 x 2.5", "base_price": 5700000, "code": "60023", "class": "Class 5", "construction": "CU / XLPE / AL-pet / CWB / LSHF", "voltage": "300/500 V"},
+
+  {"category": "کابل افشان شیلدار ضد حریق (با نوار میکا)", "size": "2 x 1.5", "base_price": 4700000, "code": "67026", "class": "Class 5", "construction": "CU / MGT / XLPE / AL-Pet / CWB / LSHF", "voltage": "0.6/1 KV"},
+  {"category": "کابل افشان شیلدار ضد حریق (با نوار میکا)", "size": "2 x 2.5", "base_price": 6400000, "code": "67087", "class": "Class 5", "construction": "CU / MGT / XLPE / AL-Pet / CWB / LSHF", "voltage": "0.6/1 KV"},
+  {"category": "کابل افشان شیلدار ضد حریق (با نوار میکا)", "size": "3 x 1.5", "base_price": 6110000, "code": "67058", "class": "Class 5", "construction": "CU / MGT / XLPE / AL-Pet / CWB / LSHF", "voltage": "0.6/1 KV"},
+  {"category": "کابل افشان شیلدار ضد حریق (با نوار میکا)", "size": "3 x 2.5", "base_price": 8100000, "code": "67094", "class": "Class 5", "construction": "CU / MGT / XLPE / AL-Pet / CWB / LSHF", "voltage": "0.6/1 KV"},
+
+  {"category": "کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)", "size": "2 x 1.5+1.5", "base_price": 4850000, "code": "13012", "class": "Class 1", "construction": "Cu / MGT / SiR(HTV) / CPC / AL-foil / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)", "size": "3 x 1.5+1.5", "base_price": 5650000, "code": "13013", "class": "Class 1", "construction": "Cu / MGT / SiR(HTV) / CPC / AL-foil / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)", "size": "2 x 2.5+2.5", "base_price": 7350000, "code": "13016", "class": "Class 1", "construction": "Cu / MGT / SiR(HTV) / CPC / AL-foil / LSHF", "voltage": "300/500 V"},
+  {"category": "کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)", "size": "3 x 2.5+2.5", "base_price": 9650000, "code": "", "class": "Class 1", "construction": "Cu / MGT / SiR(HTV) / CPC / AL-foil / LSHF", "voltage": "300/500 V"},
+
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "KNX 2 x 2 x 0.8", "base_price": 2530000, "code": "14081", "class": "Class 1", "construction": "CU / HDPE / ISCR / OSCR / PVC", "voltage": "300/300 V"},
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "Coaxial RG6/U", "base_price": 1900000, "code": "60040", "class": "Class 1", "construction": "CU / Foam PE / Al-PES Tape / Ticwb / PVC", "voltage": "—"},
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "Cat 6 U/UTP (PVC)", "base_price": 1580000, "code": "16002", "class": "Class 1", "construction": "U/UTP 23 AWG (PVC)", "voltage": "—"},
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "Cat 6 U/UTP (LSHF)", "base_price": 1700000, "code": "16004", "class": "Class 1", "construction": "U/UTP 23 AWG (LSHF)", "voltage": "—"},
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "Cat 6 SF/UTP (PVC)", "base_price": 3000000, "code": "16001", "class": "Class 1", "construction": "SF/UTP 23 AWG (PVC)", "voltage": "—"},
+  {"category": "کابل شبکه و KNX و کواکسیال", "size": "Cat 6 SF/UTP (LSHF)", "base_price": 3320000, "code": "16003", "class": "Class 1", "construction": "SF/UTP 23 AWG (LSHF)", "voltage": "—"}
 ]

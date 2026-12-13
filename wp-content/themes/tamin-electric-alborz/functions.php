@@ -129,7 +129,7 @@ add_filter( 'template_include', 'tea_auto_page_templates', 99 );
 function tea_format_product_title( $title ) {
 	$escaped = esc_html( $title );
 	return preg_replace(
-		'/(\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?(?:\+\d+)?)+|\d+(?:\.\d+)?c-\d+v)/iu',
+		'/(\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?(?:\+\d+(?:\.\d+)?)?)+|\d+(?:\.\d+)?c-\d+v)/iu',
 		'<span dir="ltr" style="unicode-bidi:isolate; display:inline-block;">$1</span>',
 		$escaped
 	);

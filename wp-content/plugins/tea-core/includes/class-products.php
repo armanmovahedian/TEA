@@ -328,28 +328,40 @@ class TEA_Products {
 		}
 
 		$cat_map = [
-			'سیم افشان'          => 'sim_afshan',
-			'کابل افشان'         => 'cable_afshan',
-			'کابل زمینی'         => 'zamini',
-			'کابل کولری'         => 'cooler',
-			'کابل افشان شیلدار'  => 'shielded',
-			'کابل افشان دو روکشه' => 'cable_afshan',
-			'کابل مخابراتی هوایی' => 'telecom',
+			'سیم افشان'                                         => 'sim_afshan',
+			'کابل افشان'                                        => 'cable_afshan',
+			'کابل زمینی'                                        => 'zamini',
+			'کابل کولری'                                        => 'cooler',
+			'کابل افشان شیلدار'                                 => 'shielded',
+			'کابل افشان دو روکشه'                                => 'cable_afshan',
+			'کابل مخابراتی هوایی'                               => 'telecom',
+			'کابل افشان شیلدار اعلام حریق'                      => 'fire',
+			'کابل افشان شیلدار ضد حریق (با نوار میکا)'          => 'fire',
+			'کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)'     => 'fire',
+			'کابل شبکه و KNX و کواکسیال'                        => 'telecom',
 		];
 		$tk      = $cat_map[ $cat ] ?? 'other';
 		$norm_sz = strtolower( preg_replace( '/\s+/', '', str_replace( [ '×', '*' ], 'x', $size ) ) );
 
-		// لینک‌های مستقیم تاییدشده برای سایزهای شیلدار و کولری
+		// لینک‌های مستقیم تاییدشده برای سایزهای شیلدار، کولری و ضدحریق
 		$verified_overrides = [
-			'cooler|4x1.5'   => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/cooler-cable/cooler-cable-4-1-5-afsharnezhad-datasheet.pdf',
-			'shielded|2x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-2-1-5-afsharnezhad-khorasan-datasheet.pdf',
-			'shielded|3x1'   => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
-			'shielded|3x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-5-afsharnezhad-khorasan-datasheet.pdf',
-			'shielded|3x2.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-2-5-afsharnezhad-khorasan-datasheet.pdf',
-			'shielded|4x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-4-1-5-afsharnezhad-khorasan-datasheet.pdf',
-			'shielded|5x1.5' => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-5-1-5-afsharnezhad-khorasan-datasheet.pdf',
-			// Fallback برای 3x0.75 به شیلدار 3x1
-			'shielded|3x0.75'=> 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
+			'cooler|4x1.5'           => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/cooler-cable/cooler-cable-4-1-5-afsharnezhad-datasheet.pdf',
+			'shielded|2x1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-2-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x1'           => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x2.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-2-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|4x1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-4-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|5x1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-5-1-5-afsharnezhad-khorasan-datasheet.pdf',
+			'shielded|3x0.75'        => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/sheilded-cable/shielded-cable-3-1-afsharnezhad-khorasan-datasheet.pdf',
+			'fire|2x1.5'             => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-2-1-5-khorasan-datasheet.pdf',
+			'fire|2x2.5'             => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-2-2-5-khorasan-datasheet.pdf',
+			'fire|3x1.5'             => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-1-5-khorasan-datasheet.pdf',
+			'fire|3x2.5'             => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-2-5-khorasan-datasheet.pdf',
+			'fire|2x1.5+1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-2-1-5-khorasan-datasheet.pdf',
+			'fire|3x1.5+1.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-1-5-khorasan-datasheet.pdf',
+			'fire|2x2.5+2.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-2-2-5-khorasan-datasheet.pdf',
+			'fire|3x2.5+2.5'         => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/fire-resistant/fire-resistant-cable-3-2-5-khorasan-datasheet.pdf',
+			'telecom|coaxialrg6/u'   => 'https://docs.barghsan.com/catalogue/afsharnejad-khorasan/antenna-cable/antenna-cable-afsharnezhad-khorasan-datasheet.pdf',
 		];
 
 		$lookup_key = $tk . '|' . $norm_sz;

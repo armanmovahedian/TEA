@@ -9,6 +9,7 @@ while ( have_posts() ) : the_post();
 	$specs     = class_exists( 'TEA_Products' ) ? TEA_Products::get_parsed_specs( get_the_ID() ) : [];
 	$eng_data  = class_exists( 'TEA_Products' ) ? TEA_Products::get_engineering_datasheet( get_the_ID() ) : [];
 	$all_specs = array_merge( $specs, $eng_data );
+	$prices    = class_exists( 'TEA_Price_List' ) ? TEA_Price_List::get_product_prices( get_the_ID() ) : null;
 ?>
 
 <main class="tea-container py-10">
@@ -47,6 +48,33 @@ while ( have_posts() ) : the_post();
 					<span class="text-xs font-bold text-brand-700">کاتالوگ فنی سیم و کابل خراسان افشارنژاد</span>
 					<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><?php echo tea_format_product_title( get_the_title() ); ?></h1>
 				</div>
+
+				<?php if ( $prices ) : ?>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+						<div class="bg-white p-3.5 rounded-xl border border-rose-200 flex items-center justify-between">
+							<div>
+								<span class="text-xs text-slate-500 block">قیمت روز فاکتور رسمی</span>
+								<strong class="text-lg font-extrabold text-brand-700">
+									<?php echo esc_html( number_format_i18n( $prices['official_price'] ) . ' ' . $prices['unit'] ); ?>
+								</strong>
+							</div>
+							<span class="text-xs font-bold bg-rose-100 text-brand-800 px-2 py-1 rounded-lg" dir="ltr">
+								<?php echo esc_html( ( $prices['official_percent'] > 0 ? '+' : '' ) . $prices['official_percent'] ); ?>%
+							</span>
+						</div>
+						<div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+							<div>
+								<span class="text-xs text-slate-500 block">قیمت روز فاکتور غیررسمی</span>
+								<strong class="text-lg font-extrabold text-slate-900">
+									<?php echo esc_html( number_format_i18n( $prices['unofficial_price'] ) . ' ' . $prices['unit'] ); ?>
+								</strong>
+							</div>
+							<span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-1 rounded-lg" dir="ltr">
+								<?php echo esc_html( ( $prices['unofficial_percent'] > 0 ? '+' : '' ) . $prices['unofficial_percent'] ); ?>%
+							</span>
+						</div>
+					</div>
+				<?php endif; ?>
 
 				<div class="text-sm text-slate-700 leading-8 space-y-3 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:pt-2 [&_ul]:list-disc [&_ul]:pr-5 [&_ul]:space-y-1">
 					<?php the_content(); ?>

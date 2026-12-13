@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TEA_Catalog_Seeder {
 
-	const OPT_SEEDED = 'tea_catalog_seeded_v8';
+	const OPT_SEEDED = 'tea_catalog_seeded_v9';
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'maybe_seed_catalog' ], 20 );
@@ -92,6 +92,42 @@ class TEA_Catalog_Seeder {
 				'image'      => 'product-cable-shielded.jpg',
 				'desc'       => 'کابل مخابراتی و ارتباطی افشارنژاد با افت سیگنال ناچیز برای خطوط تلفن، آیفون و سیستم‌های نظارتی.',
 				'apps'       => 'شبکه‌های تلفن هوایی و داکتی، سیستم‌های آیفون تصویری، اینترکام و خطوط انتقال سیگنال ساختمانی.',
+			],
+			'کابل افشان شیلدار اعلام حریق' => [
+				'standard'   => 'IEC 60332 / EN 50200 / LSHF',
+				'voltage'    => '300/500 ولت',
+				'conductor'  => 'مس آنیل‌شده افشان کلاس ۵ + شیلد فویل آلومینیوم و بافته مس (CWB)',
+				'insulation' => 'عایق XLPE و روکش هالوژن‌فری کم‌دود (LSHF)',
+				'image'      => 'product-cable-fire.jpg',
+				'desc'       => 'کابل اعلام حریق افشان شیلدار با ساختار CU/XLPE/AL-pet/CWB/LSHF، مقاوم در برابر نویز و فاقد گازهای سمی هنگام آتش‌سوزی.',
+				'apps'       => 'سیستم‌های اعلام حریق متعارف و آدرس‌پذیر، دتکتورهای دود و حرارت و مدارهای کنترلی ساختمان‌های حساس.',
+			],
+			'کابل افشان شیلدار ضد حریق (با نوار میکا)' => [
+				'standard'   => 'IEC 60331 / IEC 60332 / LSHF',
+				'voltage'    => '0.6/1 کیلوولت',
+				'conductor'  => 'مس آنیل‌شده افشان کلاس ۵ + نوار میکا (MGT) + شیلد CWB',
+				'insulation' => 'عایق XLPE و روکش هالوژن‌فری کم‌دود (LSHF)',
+				'image'      => 'product-cable-fire.jpg',
+				'desc'       => 'کابل ضد حریق با نوار میکا (Mica Glass Tape) و ساختار CU/MGT/XLPE/AL-Pet/CWB/LSHF جهت تداوم جریان برق در حریق.',
+				'apps'       => 'مدارهای حیاتی اعلام و اطفای حریق، آسانسورهای اضطراری، فن‌های اگزاست و سیستم‌های روشنایی اضطراری.',
+			],
+			'کابل مفتولی مقاوم به حريق (تاییدیه آتش‌نشانی)' => [
+				'standard'   => 'BS 6387 CWZ / EN 50200 (تاییدیه آتش‌نشانی)',
+				'voltage'    => '300/500 ولت',
+				'conductor'  => 'مس آنیل‌شده مفتولی کلاس ۱ + نوار میکا + هادی محافظ مدار (CPC)',
+				'insulation' => 'عایق سیلیکون سرامیکی SiR(HTV) + فویل آلومینیوم + روکش LSHF',
+				'image'      => 'product-cable-fire.jpg',
+				'desc'       => 'کابل مقاوم به حریق دارای تاییدیه آتش‌نشانی با ساختار پیشرفته Cu/MGT/SiR(HTV)/CPC/AL-foil/LSHF.',
+				'apps'       => 'پروژه‌های مشمول تاییدیه آتش‌نشانی، برج‌ها، بیمارستان‌ها، مراکز تجاری، مترو و اماکن عمومی پرجمعیت.',
+			],
+			'کابل شبکه و KNX و کواکسیال' => [
+				'standard'   => 'ISO/IEC 11801 / TIA-568 / KNX',
+				'voltage'    => 'انتقال دیتا و سیگنال (تا 300/300 ولت در KNX)',
+				'conductor'  => 'مس خالص مفتولی کلاس ۱ (23 AWG / 0.8mm)',
+				'insulation' => 'روکش PVC یا هالوژن‌فری LSHF',
+				'image'      => 'product-cable-shielded.jpg',
+				'desc'       => 'کابل‌های شبکه Cat 6 (شیلدار SF/UTP و بدون شیلد U/UTP)، کابل هوشمندسازی ساختمان KNX و کواکسیال RG6/U افشارنژاد.',
+				'apps'       => 'شبکه‌های کامپیوتری پرسرعت، سیستم‌های هوشمندسازی ساختمان (BMS / KNX)، دوربین مداربسته و آنتن مرکزی.',
 			],
 		];
 
@@ -222,11 +258,18 @@ class TEA_Catalog_Seeder {
 					$ds_match = $datasheet_map[ self::map_category_type( $cat ) . '|' . $norm_sz ] ?? null;
 
 					$extra_lines = [
-						'سایز / سطح مقطع : ' . $size . ' میلی‌متر مربع',
+						'سایز / سطح مقطع : ' . $size . ( false !== mb_strpos( $cat, 'شبکه' ) ? '' : ' میلی‌متر مربع' ),
 						'برند سازنده : شرکت صنعتی الکتریک خراسان (افشارنژاد)',
-						'حداکثر دمای مجاز هادی : 70 درجه سانتی‌گراد',
-						'تست ولتاژ جرقه‌ای : مطابق استاندارد ISIRI',
 					];
+					if ( ! empty( $item['code'] ) ) {
+						$extra_lines[] = 'کد کالای کارخانه : ' . $item['code'];
+					}
+					if ( ! empty( $item['class'] ) ) {
+						$extra_lines[] = 'کلاس کابل : ' . $item['class'];
+					}
+					if ( ! empty( $item['construction'] ) ) {
+						$extra_lines[] = 'ساختمان کابل : ' . $item['construction'];
+					}
 					if ( ! empty( $ds_match['weight'] ) ) {
 						$extra_lines[] = 'وزن تقریبی هر متر : ' . $ds_match['weight'];
 					}
@@ -243,12 +286,12 @@ class TEA_Catalog_Seeder {
 						'price_cat'     => $cat,
 						'price_size'    => $size,
 						'datasheet_url' => $ds_match['pdf'] ?? '',
-						'excerpt'       => sprintf( '%s با سطح مقطع %s میلی‌متر مربع؛ %s', $title, $size, $tpl['desc'] ),
+						'excerpt'       => sprintf( '%s (%s)؛ %s', $title, $size, $tpl['desc'] ),
 						'content'       => self::build_rich_content( $title, $tpl, $size ),
 						'standard'      => $tpl['standard'],
-						'voltage'       => $tpl['voltage'],
+						'voltage'       => ! empty( $item['voltage'] ) ? $item['voltage'] : $tpl['voltage'],
 						'conductor'     => $tpl['conductor'],
-						'insulation'    => $tpl['insulation'],
+						'insulation'    => ! empty( $item['construction'] ) ? $item['construction'] : $tpl['insulation'],
 						'extra_specs'   => implode( "\n", $extra_lines ),
 						'image'         => $tpl['image'],
 					];
