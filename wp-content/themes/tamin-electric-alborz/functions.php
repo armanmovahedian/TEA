@@ -80,21 +80,22 @@ function tea_page_url( $slug ) {
  * or forgot to pick the template in the Page Editor.
  */
 function tea_auto_page_templates( $template ) {
+	$map = [
+		'price-list'         => 'page-price-list.php',
+		'لیست-قیمت'          => 'page-price-list.php',
+		'لیست-قیمت-روز'      => 'page-price-list.php',
+		'proforma'           => 'page-proforma.php',
+		'درخواست-پیش-فاکتور' => 'page-proforma.php',
+		'agency'             => 'page-agency.php',
+		'تاییدیه-نمایندگی'   => 'page-agency.php',
+		'about'              => 'page-about.php',
+		'درباره-ما'          => 'page-about.php',
+		'contact'            => 'page-contact.php',
+		'تماس-با-ما'         => 'page-contact.php',
+	];
+
 	if ( is_page() ) {
 		$slug = urldecode( get_post_field( 'post_name', get_queried_object_id() ) );
-		$map  = [
-			'price-list'         => 'page-price-list.php',
-			'لیست-قیمت'          => 'page-price-list.php',
-			'لیست-قیمت-روز'      => 'page-price-list.php',
-			'proforma'           => 'page-proforma.php',
-			'درخواست-پیش-فاکتور' => 'page-proforma.php',
-			'agency'             => 'page-agency.php',
-			'تاییدیه-نمایندگی'   => 'page-agency.php',
-			'about'              => 'page-about.php',
-			'درباره-ما'          => 'page-about.php',
-			'contact'            => 'page-contact.php',
-			'تماس-با-ما'         => 'page-contact.php',
-		];
 		if ( isset( $map[ $slug ] ) ) {
 			$located = locate_template( $map[ $slug ] );
 			if ( $located ) {
@@ -102,6 +103,21 @@ function tea_auto_page_templates( $template ) {
 			}
 		}
 	}
+
+	// اگر برگه هنوز در پیشخوان ساخته نشده باشد (404)، بر اساس آدرس URL قالب اختصاصی را لود کن
+	if ( is_404() && ! empty( $_SERVER['REQUEST_URI'] ) ) {
+		$path = trim( urldecode( (string) parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) ), '/' );
+		if ( isset( $map[ $path ] ) ) {
+			$located = locate_template( $map[ $path ] );
+			if ( $located ) {
+				global $wp_query;
+				$wp_query->is_404 = false;
+				status_header( 200 );
+				return $located;
+			}
+		}
+	}
+
 	return $template;
 }
 add_filter( 'template_include', 'tea_auto_page_templates', 99 );
