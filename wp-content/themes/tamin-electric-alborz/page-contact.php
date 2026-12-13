@@ -17,7 +17,7 @@ get_header();
 					<a href="tel:02182803552" class="text-brand-700 font-bold hover:underline" dir="ltr">021-82803552 (داخلی ۱)</a>
 				</li>
 				<li><strong>واتساپ و بله (همراه):</strong> <a href="tel:09107033357" class="text-brand-700 font-bold hover:underline" dir="ltr">09107033357</a></li>
-				<li><strong>ایمیل فروش:</strong> <a href="mailto:asanbargh369@gmail.com" class="text-brand-700 hover:underline">asanbargh369@gmail.com</a></li>
+				<li><strong>ایمیل فروش:</strong> <a href="mailto:tamin.elc@gmail.com" class="text-brand-700 hover:underline">tamin.elc@gmail.com</a></li>
 				<li><strong>آدرس دفتر و فروشگاه:</strong> تهران، لاله‌زار شمالی، چهارراه تقوی، کوچه مهنا، نبش بن‌بست اول، پلاک ۲</li>
 				<li><strong>شماره ثبت:</strong> ۵۹۱۲۴۷</li>
 				<li><strong>ساعات کاری:</strong> شنبه تا چهارشنبه ۹ تا ۱۷ | پنج‌شنبه ۹ تا ۱۳</li>

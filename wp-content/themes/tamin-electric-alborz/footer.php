@@ -93,7 +93,7 @@ $gmaps_url   = 'https://www.google.com/maps/search/?api=1&query=' . $map_query;
 			</div>
 			<div class="flex justify-between gap-3">
 				<span class="text-slate-400">ایمیل:</span>
-				<a href="mailto:asanbargh369@gmail.com" class="text-slate-200 hover:text-white transition">asanbargh369@gmail.com</a>
+				<a href="mailto:tamin.elc@gmail.com" class="text-slate-200 hover:text-white transition">tamin.elc@gmail.com</a>
 			</div>
 			<div class="flex justify-between gap-3">
 				<span class="text-slate-400">ساعات پاسخگویی:</span>

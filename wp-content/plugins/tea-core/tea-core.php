@@ -17,7 +17,7 @@ define( 'TEA_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 // گیرندگان ایمیل درخواست پیش‌فاکتور
 define( 'TEA_PROFORMA_RECIPIENTS', [
-	'asanbargh369@gmail.com',
+	'tamin.elc@gmail.com',
 	'arman.m138215@gmail.com',
 ] );
 
