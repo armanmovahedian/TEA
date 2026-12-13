@@ -492,7 +492,7 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			[ 'name' => 'بانک شهر', 'file' => 'shahr.png', 'abbr' => 'بانک شهر' ],
 			[ 'name' => 'بانک گردشگری', 'file' => 'gardeshgari.png', 'abbr' => 'گردشگری' ],
 			[ 'name' => 'شرکت مزمز', 'file' => 'mazmaz.png', 'abbr' => 'MazMaz' ],
-			[ 'name' => 'شیبابا (شیوا)', 'file' => '', 'abbr' => 'شیبابا' ],
+			[ 'name' => 'شیبابا (شیوا)', 'file' => 'shibaba.png', 'abbr' => 'شیبابا' ],
 			[ 'name' => 'گروه صنعتی ماموت', 'file' => 'mammut.png', 'abbr' => 'ماموت' ],
 			[ 'name' => 'کرمان موتور', 'file' => 'kermanmotor.png', 'abbr' => 'KMC' ],
 			[ 'name' => 'بهمن موتور', 'file' => 'bahman.png', 'abbr' => 'بهمن' ],
