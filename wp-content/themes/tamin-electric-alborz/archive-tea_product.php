@@ -78,6 +78,15 @@ $terms = get_terms( [
 				</article>
 			<?php endwhile; ?>
 		</div>
+		<div class="mt-8 flex justify-center">
+			<?php
+			the_posts_pagination( [
+				'mid_size'  => 2,
+				'prev_text' => '← قبلی',
+				'next_text' => 'بعدی →',
+			] );
+			?>
+		</div>
 	<?php else : ?>
 		<div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500">
 			هنوز محصولی در این بخش ثبت نشده است.

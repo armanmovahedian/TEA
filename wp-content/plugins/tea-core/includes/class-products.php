@@ -11,9 +11,16 @@ class TEA_Products {
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'register_post_types' ] );
+		add_action( 'pre_get_posts', [ __CLASS__, 'set_archive_per_page' ] );
 		add_action( 'add_meta_boxes', [ __CLASS__, 'add_meta_boxes' ] );
 		add_action( 'save_post_tea_product', [ __CLASS__, 'save_meta_boxes' ] );
 		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'enqueue_media' ] );
+	}
+
+	public static function set_archive_per_page( $query ) {
+		if ( ! is_admin() && $query->is_main_query() && ( is_post_type_archive( 'tea_product' ) || is_tax( 'tea_product_cat' ) ) ) {
+			$query->set( 'posts_per_page', 24 );
+		}
 	}
 
 	public static function register_post_types() {

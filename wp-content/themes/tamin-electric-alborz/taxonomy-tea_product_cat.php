@@ -48,6 +48,9 @@ $terms = get_terms( [
 					<a href="<?php the_permalink(); ?>" class="block h-52 bg-slate-100 overflow-hidden">
 						<?php if ( has_post_thumbnail() ) : ?>
 							<?php the_post_thumbnail( 'medium_large', [ 'class' => 'w-full h-full object-cover' ] ); ?>
+						<?php elseif ( $default_img = get_post_meta( get_the_ID(), '_tea_default_image', true ) ) : ?>
+							<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/' . $default_img ); ?>"
+								 alt="<?php the_title_attribute(); ?>" class="w-full h-full object-cover">
 						<?php else : ?>
 							<div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">تصویر محصول</div>
 						<?php endif; ?>
@@ -74,6 +77,15 @@ $terms = get_terms( [
 					</div>
 				</article>
 			<?php endwhile; ?>
+		</div>
+		<div class="mt-8 flex justify-center">
+			<?php
+			the_posts_pagination( [
+				'mid_size'  => 2,
+				'prev_text' => '← قبلی',
+				'next_text' => 'بعدی →',
+			] );
+			?>
 		</div>
 	<?php else : ?>
 		<div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500">
