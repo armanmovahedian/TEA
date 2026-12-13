@@ -134,3 +134,10 @@ function tea_format_product_title( $title ) {
 		$escaped
 	);
 }
+
+/**
+ * Fallback Site Icon (Favicon) to theme brand logo.
+ */
+add_filter( 'get_site_icon_url', function( $url ) {
+	return $url ?: get_template_directory_uri() . '/assets/images/logo-tamin.jpg';
+} );
