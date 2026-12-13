@@ -74,3 +74,34 @@ function tea_page_url( $slug ) {
 	}
 	return home_url( '/' . trim( $slug, '/' ) . '/' );
 }
+
+/**
+ * Ensure custom page templates load automatically even if the user created the page with a Persian slug
+ * or forgot to pick the template in the Page Editor.
+ */
+function tea_auto_page_templates( $template ) {
+	if ( is_page() ) {
+		$slug = urldecode( get_post_field( 'post_name', get_queried_object_id() ) );
+		$map  = [
+			'price-list'         => 'page-price-list.php',
+			'لیست-قیمت'          => 'page-price-list.php',
+			'لیست-قیمت-روز'      => 'page-price-list.php',
+			'proforma'           => 'page-proforma.php',
+			'درخواست-پیش-فاکتور' => 'page-proforma.php',
+			'agency'             => 'page-agency.php',
+			'تاییدیه-نمایندگی'   => 'page-agency.php',
+			'about'              => 'page-about.php',
+			'درباره-ما'          => 'page-about.php',
+			'contact'            => 'page-contact.php',
+			'تماس-با-ما'         => 'page-contact.php',
+		];
+		if ( isset( $map[ $slug ] ) ) {
+			$located = locate_template( $map[ $slug ] );
+			if ( $located ) {
+				return $located;
+			}
+		}
+	}
+	return $template;
+}
+add_filter( 'template_include', 'tea_auto_page_templates', 99 );

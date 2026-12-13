@@ -252,7 +252,8 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			<p class="text-xs sm:text-sm text-slate-600 mt-1">محصولات شرکت صنعتی الکتریک خراسان بر اساس الزامات استانداردهای ملی و بین‌المللی کنترل و ارزیابی می‌شوند.</p>
 		</div>
 		<div class="flex flex-wrap gap-2" id="tea-cert-tabs">
-			<button type="button" data-cert-tab="intl" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white transition">استانداردهای بین‌المللی</button>
+			<button type="button" data-cert-tab="all" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white transition">همه گواهینامه‌ها</button>
+			<button type="button" data-cert-tab="intl" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای بین‌المللی</button>
 			<button type="button" data-cert-tab="lab" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">تاییدیه‌ها و آزمایشگاه</button>
 			<button type="button" data-cert-tab="nat" class="tea-cert-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">استانداردهای ملی</button>
 		</div>
@@ -262,29 +263,45 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 			<?php
 			$certs = [
-				[ 'tab' => 'nat', 'title' => 'نشان استاندارد ملی ایران (INSO)', 'issuer' => 'سازمان ملی استاندارد ایران', 'code' => 'ISIRI 607 / 3569', 'exp' => '1406/02/10' ],
-				[ 'tab' => 'lab', 'title' => 'تایید صلاحیت آزمایشگاه (NACI)', 'issuer' => 'مرکز ملی تایید صلاحیت ایران', 'code' => 'ISO/IEC 17025 (NACI/Lab/800)', 'exp' => '1406/02/10' ],
-				[ 'tab' => 'intl', 'title' => 'گواهینامه سیستم مدیریت کیفیت (MTIC)', 'issuer' => 'MTIC InterCert', 'code' => 'DIN EN ISO 9001:2015', 'exp' => '1406/02/10' ],
-				[ 'tab' => 'nat', 'title' => 'گواهینامه فنی محصول', 'issuer' => 'سازمان ملی استاندارد و مرکز تحقیقات', 'code' => 'استاندارد کابل‌های مقاوم و ساختمانی', 'exp' => '1406/02/10' ],
+				[ 'tab' => 'nat', 'title' => 'نشان استاندارد ملی ایران (INSO)', 'issuer' => 'سازمان ملی استاندارد ایران', 'code' => 'ISIRI 607 / 3569', 'exp' => '1406/02/10', 'img' => 'cert-inso.jpg' ],
+				[ 'tab' => 'lab', 'title' => 'تایید صلاحیت آزمایشگاه (NACI)', 'issuer' => 'مرکز ملی تایید صلاحیت ایران', 'code' => 'ISO/IEC 17025 (NACI/Lab/800)', 'exp' => '1406/02/10', 'img' => 'cert-naci.jpg' ],
+				[ 'tab' => 'intl', 'title' => 'گواهینامه سیستم مدیریت کیفیت (MTIC)', 'issuer' => 'MTIC InterCert', 'code' => 'DIN EN ISO 9001:2015', 'exp' => '1406/02/10', 'img' => 'cert-mtic.jpg' ],
+				[ 'tab' => 'nat', 'title' => 'گواهینامه فنی محصول', 'issuer' => 'سازمان ملی استاندارد و مرکز تحقیقات', 'code' => 'استاندارد کابل‌های مقاوم و ساختمانی', 'exp' => '1406/02/10', 'img' => 'cert-tech.jpg' ],
 			];
-			foreach ( $certs as $c ) : ?>
+			foreach ( $certs as $c ) :
+				$cert_img_url = $img_uri . $c['img'];
+				?>
 				<div class="tea-cert-card bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-4" data-cert-group="<?php echo esc_attr( $c['tab'] ); ?>">
 					<div class="space-y-3">
-						<div class="h-28 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center p-3 text-center">
-							<span class="text-xs font-extrabold text-brand-700"><?php echo esc_html( $c['code'] ); ?></span>
-							<span class="text-[11px] text-slate-400 mt-1">گواهینامه رسمی تاییدشده</span>
+						<div class="h-44 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center p-2">
+							<img src="<?php echo esc_url( $cert_img_url ); ?>" alt="<?php echo esc_attr( $c['title'] ); ?>" class="max-h-full w-auto object-contain">
 						</div>
 						<h3 class="font-bold text-slate-900 text-sm"><?php echo esc_html( $c['title'] ); ?></h3>
 					</div>
 					<div class="space-y-2 text-xs text-slate-500 border-t border-slate-200 pt-3">
 						<div class="flex justify-between"><span>مرجع صادرکننده:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['issuer'] ); ?></span></div>
 						<div class="flex justify-between"><span>اعتبار:</span><span class="text-slate-800 font-medium"><?php echo esc_html( $c['exp'] ); ?></span></div>
-						<a href="<?php echo esc_url( tea_page_url( 'agency' ) ); ?>" class="block text-center mt-2 bg-white hover:bg-brand-700 hover:text-white text-slate-800 border border-slate-300 font-bold py-2 rounded-xl transition">
+						<button type="button"
+								onclick="openCertModal('<?php echo esc_js( $cert_img_url ); ?>', '<?php echo esc_js( $c['title'] ); ?>')"
+								class="w-full text-center mt-2 bg-white hover:bg-brand-700 hover:text-white text-slate-800 border border-slate-300 font-bold py-2 rounded-xl transition">
 							مشاهده گواهینامه
-						</a>
+						</button>
 					</div>
 				</div>
 			<?php endforeach; ?>
+		</div>
+	</div>
+
+	<!-- مودال بزرگ‌نمایی گواهینامه -->
+	<div id="tea-cert-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+		<div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 shadow-2xl">
+			<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+				<h3 id="tea-cert-modal-title" class="font-bold text-slate-900 text-base"></h3>
+				<button type="button" onclick="document.getElementById('tea-cert-modal').classList.add('hidden')" class="text-slate-500 hover:text-slate-900 font-bold text-lg px-2">✕</button>
+			</div>
+			<div class="bg-slate-50 rounded-xl p-3 flex items-center justify-center max-h-[75vh] overflow-auto">
+				<img id="tea-cert-modal-img" src="" alt="" class="max-h-[68vh] w-auto rounded-lg">
+			</div>
 		</div>
 	</div>
 </section>
@@ -458,11 +475,17 @@ document.addEventListener('DOMContentLoaded', function() {
 			this.classList.add('bg-brand-700', 'text-white');
 
 			certCards.forEach(card => {
-				card.style.display = (card.getAttribute('data-cert-group') === group) ? '' : 'none';
+				card.style.display = (group === 'all' || card.getAttribute('data-cert-group') === group) ? '' : 'none';
 			});
 		});
 	});
 });
+
+function openCertModal(imgUrl, title) {
+	document.getElementById('tea-cert-modal-img').src = imgUrl;
+	document.getElementById('tea-cert-modal-title').textContent = title;
+	document.getElementById('tea-cert-modal').classList.remove('hidden');
+}
 </script>
 
 <?php get_footer(); ?>
