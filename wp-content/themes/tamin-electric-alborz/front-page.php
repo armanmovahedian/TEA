@@ -497,7 +497,7 @@ $img_uri        = get_template_directory_uri() . '/assets/images/';
 			[ 'name' => 'کرمان موتور', 'file' => 'kermanmotor.png', 'abbr' => 'KMC' ],
 			[ 'name' => 'بهمن موتور', 'file' => 'bahman.png', 'abbr' => 'بهمن' ],
 			[ 'name' => 'فومن شیمی', 'file' => 'foumenchemie.png', 'abbr' => 'فومن شیمی', 'dark_bg' => true ],
-			[ 'name' => 'افق کوروش', 'file' => 'ofoghkourosh.png', 'abbr' => 'افق کوروش' ],
+			[ 'name' => 'افق کوروش', 'file' => 'ofoghkourosh.jpg', 'abbr' => 'افق کوروش' ],
 			[ 'name' => 'نیروی هوافضای سپاه', 'file' => 'irgc_aero.png', 'abbr' => 'هوافضا' ],
 			[ 'name' => 'نیروی زمینی ارتش', 'file' => 'nezaja.png', 'abbr' => 'نزاجا' ],
 			[ 'name' => 'سازمان منطقه آزاد کیش', 'file' => 'kish.jpg', 'abbr' => 'کیش' ],
